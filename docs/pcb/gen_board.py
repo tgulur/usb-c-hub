@@ -133,8 +133,8 @@ for x,n in ((13.75,301),(15.22,302),(16.68,303),(18.14,304)): put(f"C{n}",x,57.3
 for x,n in ((25.2,309),(27.2,310),(29.2,311),(31.2,312)): put(f"C{n}",x,47.75,270)
 put("C306",19.23,44.07,90); put("C308",18.89,46.95,180); put("C307",18.89,48.65,180)
 # U10 control parts, each in line with its pin. Their ground pads join the AGND star, not the power ground.
-for ref,x,r_ in (("R309",20.45,90),("C324",21.4,90),("R308",22.35,90),("R307",23.3,90),("R303",24.25,90)): put(ref,x,44.35,r_)
-put("C323",20.9,42.8,0); put("R302",24.25,42.4,270)
+for ref,x,r_ in (("R309",20.44,90),("C324",21.4,90),("R308",22.35,90),("R307",23.3,90),("R303",24.25,90)): put(ref,x,44.15,r_)
+put("C323",20.92,42.7,0); put("R302",24.25,42.25,270)
 put("C322",23.5,51.4,270); put("R306",24.55,51.4,270); put("R305",22.55,51.85,270); put("R304",22.0,54.0,90); put("C325",21.45,51.83,270); put("R310",25.5,53.84,0)
 put("R301",28.7,44.1,0); put("R340",28.2,41.15,90); put("R341",29.2,41.15,90)
 put("C350",28.7,39.7,0); put("U36",28.7,37.5,0); put("C351",31.66,36.55,0)
@@ -172,6 +172,15 @@ host("U11","U12","U38"); host("U12","C340","C341","C342","L3","R330","R331"); ho
 host("U13",*rng("C",401,419),"R401","R402",*rng("R",405,409))
 host("U9",*rng("C",501,515),*rng("R",501,510),"Y3","J10")
 host("J6","U33","U40","U41","F601","C601",*rng("R",601,604))
+# TX AC caps: each pair side by side at its U7 pins, pad 1 toward U7, so the pair stays coupled and P/N order is kept
+for ref,x,y,r_ in (("C724",68.4,57.29,180),("C725",68.4,58.31,180),("C726",68.4,60.89,180),("C727",68.4,61.91,180),("C728",72.09,69.0,270),("C729",73.11,69.0,270),("C730",74.89,69.0,270),("C731",75.91,69.0,270),("C732",78.31,51.4,90),("C733",77.29,51.4,90)): put(ref,x,y,r_)
+# Held at their reviewed positions so the cap moves above do not reflow the auto-placer
+for ref,x,y,r_ in [('R703', 65.0, 50.7, 90), ('C341', 58.0, 53.45, 0), ('R724', 80.0, 48.3, 90), ('C342', 54.0, 50.0, 90), ('R715', 78.0, 49.9, 0), ('R706', 60.5, 54.5, 90), ('R718', 83.0, 71.338, 0), ('R707', 85.5, 63.1, 0), ('C723', 67.0, 57.6, 90), ('R704', 62.5, 55.2, 0), ('D701', 66.0, 53.1, 0), ('R723', 63.5, 52.0, 90), ('R727', 87.0, 49.2, 0), ('R719', 83.0, 72.838, 0), ('R331', 61.5, 51.55, 90), ('R330', 61.5, 49.05, 90), ('R709', 85.0, 65.0, 90), ('R721', 81.0, 74.338, 90), ('R711', 85.0, 67.2, 90), ('R725', 78.0, 48.7, 0), ('R714', 84.5, 49.3, 0), ('R713', 80.5, 50.0, 0), ('R720', 85.0, 71.838, 90), ('R716', 82.0, 48.5, 0), ('R717', 84.0, 69.338, 90), ('R728', 76.0, 49.162, 90), ('R708', 82.5, 50.7, 90), ('R705', 63.0, 53.6, 0), ('R726', 82.0, 47.162, 0)]+[('R701', 67.0, 51.1, 0), ('R702', 67.0, 49.6, 0), ('R712', 69.0, 48.162, 90), ('R722', 90.5, 62.8, 0)]: put(ref,x,y,r_)
+# Up 1 mm so the J4 RX pair can converge between its lands and turn with both traces coupled, which removes the breakout skew.
+# U25 sits with its TX lands centred on J4.8 and J4.9; U26 clears it
+put("U25",81.75,81.15,90); put("U26",84.8,81.15,90)
+# Rotated so IO order matches J2, J3 and U4, U5 along the lane
+put("U20",46.0,89.085,270); put("U23",64.0,89.085,270)
 host("U7",*rng("C",701,733),*rng("R",701,728),"D701","Y1")
 for nm,j,e,mx,sw,nand,nor,n in (("C1","J2",("U19","U20","U21"),"U4","U14","U47","U48",800),("C2","J3",("U22","U23","U24"),"U5","U15","U51","U52",850)):
     host(j,*e,sw); host(sw,nand,nor,f"C{n+3}",f"C{n+4}",f"C{n+5}",f"C{n+6}",f"R{n+7}",f"R{n+8}"); host(mx,f"C{n}",f"C{n+1}",f"C{n+2}",*[f"R{n+k}" for k in range(7)])
@@ -225,8 +234,8 @@ for r in sorted(todo,key=rank):
 LAYERS=[(0,"F.Cu","signal"),(4,"In1.Cu","power"),(6,"In2.Cu","mixed"),(8,"In3.Cu","power"),(10,"In4.Cu","power"),(2,"B.Cu","signal"),(9,"F.Adhes",'user "F.Adhesive"'),(11,"B.Adhes",'user "B.Adhesive"'),(13,"F.Paste","user"),(15,"B.Paste","user"),(5,"F.SilkS",'user "F.Silkscreen"'),(7,"B.SilkS",'user "B.Silkscreen"'),(1,"F.Mask","user"),(3,"B.Mask","user"),(17,"Dwgs.User",'user "User.Drawings"'),(19,"Cmts.User",'user "User.Comments"'),(21,"Eco1.User",'user "User.Eco1"'),(23,"Eco2.User",'user "User.Eco2"'),(25,"Edge.Cuts","user"),(27,"Margin","user"),(31,"F.CrtYd",'user "F.Courtyard"'),(29,"B.CrtYd",'user "B.Courtyard"'),(35,"F.Fab","user"),(33,"B.Fab","user")]
 def cu(n,t): return f'(layer "{n}" (type "copper") (thickness {t}))'
 def die(n,kind,t,mat,er): return f'(layer "{n}" (type "{kind}") (thickness {t}) (material "{mat}") (epsilon_r {er}) (loss_tangent 0.02))'
-# 1.6 mm six-layer: 0.0994 mm prepreg to the planes sets the impedance widths in the net classes
-STACK=['(layer "F.SilkS" (type "Top Silk Screen"))','(layer "F.Paste" (type "Top Solder Paste"))','(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))',cu("F.Cu",0.035),die("dielectric 1","prepreg",0.0994,"3313",4.1),cu("In1.Cu",0.0152),die("dielectric 2","core",0.55,"FR4",4.6),cu("In2.Cu",0.0152),die("dielectric 3","prepreg",0.15,"2116",4.2),cu("In3.Cu",0.0152),die("dielectric 4","core",0.55,"FR4",4.6),cu("In4.Cu",0.0152),die("dielectric 5","prepreg",0.0994,"3313",4.1),cu("B.Cu",0.035),'(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))','(layer "B.Paste" (type "Bottom Solder Paste"))','(layer "B.SilkS" (type "Bottom Silk Screen"))','(copper_finish "ENIG")','(dielectric_constraints no)']
+# The fab's published six-layer stackup 06161H-3313 (order thickness 1.6 mm, about 1.54 mm by layer sum): 0.0994 mm prepreg to the planes sets the impedance widths in the net classes
+STACK=['(layer "F.SilkS" (type "Top Silk Screen"))','(layer "F.Paste" (type "Top Solder Paste"))','(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))',cu("F.Cu",0.035),die("dielectric 1","prepreg",0.0994,"3313",4.1),cu("In1.Cu",0.0152),die("dielectric 2","core",0.55,"FR4",4.6),cu("In2.Cu",0.0152),die("dielectric 3","prepreg",0.1088,"2116",4.16),cu("In3.Cu",0.0152),die("dielectric 4","core",0.55,"FR4",4.6),cu("In4.Cu",0.0152),die("dielectric 5","prepreg",0.0994,"3313",4.1),cu("B.Cu",0.035),'(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))','(layer "B.Paste" (type "Bottom Solder Paste"))','(layer "B.SilkS" (type "Bottom Silk Screen"))','(copper_finish "ENIG")','(dielectric_constraints no)']
 o=['(kicad_pcb (version 20241229) (generator "pcbnew") (generator_version "9.0")','(general (thickness 1.6) (legacy_teardrops no))','(paper "A3")','(layers '+" ".join(f'({i} "{n}" {t})' for i,n,t in LAYERS)+')']
 o.append('(setup (stackup '+" ".join(STACK)+') (pad_to_mask_clearance 0) (allow_soldermask_bridges_in_footprints no) (tenting front back) (pcbplotparams (layerselection 0x00000000_00000000_55555555_5755f5ff) (plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000) (outputdirectory "")))')
 for name,i in NID.items(): o.append(f'(net {i} {q(name)})')
@@ -358,75 +367,94 @@ track("GND",[(22.0,48.625),(23.638,48.625)],0.25); track("GND",[(23.95,48.625),(
 track(SW2,[(20.4,47.75),(21.4,48.0)],0.25)
 # Bootstrap and VCC
 track(PR+"BB_BOOT2",[(20.05,46.95),(19.45,46.95)],0.2)
-track(PR+"BB_BOOT1",[(20.05,48.25),(19.85,48.25),(19.5,48.5)],0.2)
-track(PR+"BB_VCC",[(20.05,46.375),(19.7,46.0),(19.4,45.33)],0.25)
-track(SW1,[(20.05,49.05),(19.75,49.2),(19.5,49.55)],0.2); via(SW1,19.5,49.55)
-track(SW1,[(19.5,49.55),(18.41,49.3),(18.41,48.8)],0.2)
+track(PR+"BB_BOOT1",[(20.05,48.25),(19.75,48.25),(19.37,48.63)],0.2)
+track(PR+"BB_VCC",[(20.05,46.375),(19.4,45.725),(19.4,45.2)],0.25)
+track(SW1,[(20.05,49.05),(19.5,49.6)],0.2); via(SW1,19.5,49.6)
+track(SW1,[(19.5,49.6),(18.91,49.6),(18.41,49.1),(18.41,48.8)],0.2)
 # Gates. Q4 runs on top beside the PGND pour; Q3 and its SW1 return run together on B.Cu, as in TI's example
-track(PR+"Q4_G",[pinxy("Q4","4"),(18.0,52.675),(20.5,50.2)],0.35); track(PR+"Q4_G",[(20.5,50.2),(20.513,49.95)],0.2)
-track(PR+"Q3_G",[(21.0,49.95),(21.0,50.4),(20.9,50.7)],0.2); via(PR+"Q3_G",20.9,50.7)
+track(PR+"Q4_G",[pinxy("Q4","4"),(18.025,pinxy("Q4","4")[1]),(20.51,pinxy("Q4","4")[1]-2.485)],0.35); track(PR+"Q4_G",[(20.51,pinxy("Q4","4")[1]-2.485),(20.51,49.95)],0.2)
+track(PR+"Q3_G",[(21.0,49.95),(21.0,50.6),(20.9,50.7)],0.2); via(PR+"Q3_G",20.9,50.7)
 track(PR+"Q3_G",[(20.9,50.7),(20.75,50.85),(11.2,50.85),(4.75,57.3),(4.75,62.2)],0.3,"B.Cu"); via(PR+"Q3_G",4.75,62.2); track(PR+"Q3_G",[(4.75,62.2),pinxy("Q3","4")],0.25)
-track(SW1,[(19.5,49.55),(19.5,50.4),(11.0,50.4),(5.4,56.0),(4.9,56.0)],0.3,"B.Cu"); via(SW1,4.9,56.0)
+track(SW1,[(19.5,49.6),(19.5,50.4),(11.0,50.4),(5.4,56.0),(4.9,56.0)],0.3,"B.Cu"); via(SW1,4.9,56.0)
 # VIN, EN, PG, DITH, FSW
 # C325 is pin 3's own bypass: pin, then capacitor, then L4; its ground goes straight to L2, not to the AGND bus
 c25a,c25b=pinxy("C325","1"),pinxy("C325","2")
-track("V_HV",[(21.5,50.0),(21.5,50.6),c25a],0.25); track("V_HV",[c25a,(20.95,51.35)],0.25); via("V_HV",20.95,51.35)
-track("GND",[c25b,(20.95,52.4)],0.25); via("GND",20.95,52.4); track("GND",[c25b,(21.2,52.9)],0.25); via("GND",21.2,52.9)
-track(PR+"BB_EN",[(22.0,50.0),(22.0,50.85),pinxy("R305","1")]); track(PR+"BB_EN",[(22.0,50.85),pinxy("R304","2")])
+track("V_HV",[(21.5,50.0),(21.5,c25a[1])],0.25); track("V_HV",[(21.5,c25a[1]),(20.95,c25a[1])],0.25); via("V_HV",20.95,51.35)
+track("GND",[c25b,(20.95,c25b[1])],0.25); via("GND",20.95,c25b[1]); track("GND",[c25b,(c25b[0],52.88)],0.25); via("GND",c25b[0],52.88)
+track(PR+"BB_EN",[(22.0,50.0),pinxy("R304","2")]); r51=pinxy("R305","1"); track(PR+"BB_EN",[(22.0,r51[1]-(r51[0]-22.0)),r51])
 track("V_HV",[pinxy("R304","1"),(22.0,55.1)],0.2); via("V_HV",22.0,55.1)
 PGNET="/PORT_RAIL_PG"; u39=pinxy("U39","10")
-track(PGNET,[(22.5,50.0),(22.5,50.35),(22.72,50.62)]); via(PGNET,22.72,50.62)
-track(PGNET,[(22.72,50.62),(22.72,53.4),(26.4,53.4),(26.4,53.84)],0.15,"In2.Cu"); via(PGNET,26.4,53.84)
+track(PGNET,[(22.5,50.0),(22.5,50.35),(22.75,50.6)]); via(PGNET,22.75,50.6)
+track(PGNET,[(22.75,50.6),(22.75,53.59),(23.0,53.84),(26.4,53.84)],0.15,"In2.Cu"); via(PGNET,26.4,53.84)
 track(PGNET,[pinxy("R310","2"),(26.4,53.84)])
 track(PGNET,[(26.4,53.84),(32.4,53.84),(32.4,41.3),(u39[0]-0.9,41.3),(u39[0]-0.9,u39[1])],0.15,"In2.Cu"); via(PGNET,u39[0]-0.9,u39[1]); track(PGNET,[(u39[0]-0.9,u39[1]),u39])
-track(PR+"BB_DITH",[(23.49,50.0),pinxy("C322","1")])
-track(PR+"BB_FSW",[(23.95,49.125),(24.2,49.125),(24.2,50.3),pinxy("R306","1")])
+track(PR+"BB_DITH",[(23.49,50.0),(23.49,pinxy("C322","1")[1])])
+r61=pinxy("R306","1"); track(PR+"BB_FSW",[(23.95,49.125),(24.2,49.125),(24.2,r61[1]-(r61[0]-24.2)),r61])
 # Compensation, limit, mode and feedback
-track(PR+"BB_COMP",[(21.0,45.85),(21.0,44.86)]); track(PR+"BB_COMP",[pinxy("R309","1"),pinxy("C324","1")])
+YP=pinxy("R309","1")[1]; YB=pinxy("R309","2")[1]
+track(PR+"BB_COMP",[(21.0,45.85),(21.0,YP)]); track(PR+"BB_COMP",[(20.44,YP),(21.4,YP)])
 track("Net-(C323-Pad1)" if "Net-(C323-Pad1)" in NID else PADNET[("C323","1")][0],[pinxy("R309","2"),pinxy("C323","1")])
-track(PR+"BB_ILIM",[(21.5,45.85),(21.5,45.5),(22.05,45.5),pinxy("R308","1")])
-track(PR+"BB_MODE",[(22.5,45.85),(22.5,45.45),(22.9,45.4),pinxy("R307","1")])
-track(PR+"BB_FB",[(23.0,45.85),(23.12,45.65),(23.9,45.3),pinxy("R303","1")])
-track(PR+"BB_FB",[pinxy("R303","1"),(24.8,44.6),(24.8,43.1),pinxy("R302","2")])
+track(PR+"BB_ILIM",[(21.5,45.85),(21.5,YP+0.85),(22.35,YP)])
+track(PR+"BB_MODE",[(22.5,45.85),(22.5,YP+0.8),(23.3,YP)])
+track(PR+"BB_FB",[(23.0,45.85),(24.19,YP),(24.25,YP)])
+r22=pinxy("R302","2"); track(PR+"BB_FB",[(24.25,YP),(24.8,YP-0.55),(24.8,r22[1]+0.55),r22])
 track("5V_PORT",[pinxy("R302","1"),(24.25,41.15)]); via("5V_PORT",24.25,41.15)
 # AGND: control grounds gather on their own copper and meet power ground only at C306's ground pad
-for a_,b_ in (("C324","R308"),("R308","R307"),("R307","R303")): track("GND",[pinxy(a_,"2"),pinxy(b_,"2")],0.2)
+track("GND",[(21.4,YB),(24.25,YB)],0.2)
 c23=pinxy("C323","2"); c06=pinxy("C306","2")
-track("GND",[c23,pinxy("C324","2")],0.2); track("GND",[c23,(c23[0],42.15),(c06[0]+0.07,42.15),c06],0.2)
+track("GND",[c23,(21.4,YB)],0.2); track("GND",[c23,(c23[0],42.4),(c23[0]-0.25,42.15),(c06[0]+0.25,42.15),(c06[0],42.4),c06],0.2)
 via("GND",18.58,c06[1]); track("GND",[c06,(18.58,c06[1])],0.25)
 A=(25.2,47.75); B=(23.5,52.75)
-track("GND",[(23.95,48.125),(24.7,47.95),(25.0,47.75),A]); via("GND",*A); via("GND",*B)
-track("GND",[(18.58,c06[1]),(18.58,47.0),(19.6,48.0),(24.9,48.0),A,(25.2,49.5),(23.5,51.2),B],0.2,"In2.Cu")
+track("GND",[(23.95,48.125),(24.55,48.125),(24.925,47.75),A]); via("GND",*A); via("GND",*B)
+track("GND",[(18.58,c06[1]),(18.58,46.98),(19.6,48.0),(25.2,48.0),(25.2,49.5),(23.5,51.2),B],0.2,"In2.Cu"); track("GND",[(25.2,48.0),A],0.2,"In2.Cu")
 r5=pinxy("R305","2"); c22=pinxy("C322","2"); r6=pinxy("R306","2")
 track("GND",[r5,(23.5,r5[1]),c22]); track("GND",[(23.5,r5[1]),(r6[0],r5[1]),r6]); track("GND",[(23.5,r5[1]),B])
 for n_,c_ in (("A",A),("B",B)):
     o.append(keep("AGND antipad "+n_,["In1.Cu","In4.Cu"],[(c_[0]-0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]+0.45),(c_[0]-0.45,c_[1]+0.45)]))
 # R301 sense: two independent pairs from the pads' inner edges; load current enters at the pads' outer edges
 r1,r2=pinxy("R301","1"),pinxy("R301","2"); yk=r1[1]; xm=(r1[0]+r2[0])/2
-track(RAW,[(r1[0]+0.56,yk),(xm-0.15,yk),(xm-0.15,yk-1.5),pinxy("R340","1")])
-track("5V_PORT",[(r2[0]-0.56,yk),(xm+0.15,yk),(xm+0.15,yk-1.5),pinxy("R341","1")])
-track(PR+"INA_P",[pinxy("R340","2"),pinxy("C350","1"),pinxy("U36","3")])
-track(PR+"INA_N",[pinxy("R341","2"),pinxy("C350","2"),pinxy("U36","4")])
+r40=pinxy("R340","1"); track(RAW,[(r1[0]+0.56,yk),(xm-0.15,yk),(xm-0.15,r40[1]+(xm-0.15-r40[0])),r40])
+r41=pinxy("R341","1"); track("5V_PORT",[(r2[0]-0.56,yk),(xm+0.15,yk),(xm+0.15,r41[1]+(r41[0]-xm-0.15)),r41])
+xa=pinxy("R340","2")[0]; xb=pinxy("R341","2")[0]; yc=pinxy("C350","1")[1]; track(PR+"INA_P",[pinxy("R340","2"),(xa,yc),(xa,38.6)])
+track(PR+"INA_N",[pinxy("R341","2"),(xb,yc),(xb,38.55)])
 ISPV=(24.2,46.9); ISNV=(24.3,45.95); RP=(26.7,42.9); RN=(30.7,43.35)
 track(RAW,[(r1[0]+0.56,RP[1]),RP]); via(RAW,*RP); via(RAW,*ISPV); track(RAW,[(23.95,46.875),ISPV])
 track("5V_PORT",[(r2[0]-0.56,RN[1]),RN]); via("5V_PORT",*RN); via("5V_PORT",*ISNV); track("5V_PORT",[(23.95,46.325),ISNV])
-track(RAW,[RP,(25.85,43.05),(23.85,45.05),(23.85,46.55),ISPV],0.15,"In2.Cu")
+track(RAW,[RP,(26.55,43.05),(25.85,43.05),(23.85,45.05),(23.85,46.55),ISPV],0.15,"In2.Cu")
 track("5V_PORT",[RN,(26.0,43.35),(24.3,45.05),ISNV],0.15,"In2.Cu")
 # Remaining stage ties: U36, C351, C321, R310
 u36=pinxy("U36","2"); track("GND",[u36,(26.65,u36[1])],0.25); via("GND",26.65,u36[1])
 u5=pinxy("U36","5"); c51=pinxy("C351","1"); c52=pinxy("C351","2")
-track("3V3",[u5,c51],0.25); track("3V3",[u5,(29.5,36.0),pinxy("C334","1")],0.25)
+track("3V3",[u5,c51],0.25); track("3V3",[u5,(u5[0],36.0),(pinxy("C334","1")[0],36.0-(u5[0]-pinxy("C334","1")[0])),pinxy("C334","1")],0.25)
 track("GND",[c52,(c52[0],35.95)],0.25); via("GND",c52[0],35.95)
 c1,c2=pinxy("C321","1"),pinxy("C321","2")
-track("5V_PORT",[c1,(33.68,39.3)],0.25); track("GND",[c2,(31.85,c2[1])],0.25); via("GND",31.85,c2[1])
-r10=pinxy("R310","1"); track("3V3",[r10,(24.55,54.35)],0.2); via("3V3",24.55,54.35); track("3V3",[(24.55,54.35),(24.55,62.2)],0.2,"In2.Cu")
+track("5V_PORT",[c1,(33.36,c1[1]),(33.68,c1[1]+0.32)],0.25); track("GND",[c2,(31.85,c2[1])],0.25); via("GND",31.85,c2[1])
+r10=pinxy("R310","1"); v3=(24.55,r10[1]+(r10[0]-24.55)); track("3V3",[r10,v3],0.2); via("3V3",*v3); track("3V3",[v3,(24.55,62.2)],0.2,"In2.Cu")
 # The ISN vias must not join the L4 5V_PORT plane, or load current would share the sense path
 for n_,c_ in (("RN",RN),("ISN",ISNV)):
     o.append(keep("ISN antipad "+n_,["In3.Cu"],[(c_[0]-0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]+0.45),(c_[0]-0.45,c_[1]+0.45)]))
 # Representative high-speed escape: USB3_A1_RX, J4 to its ESD channel, 90 ohm class on F.Cu over L2. For review before the rest is routed
 SSW=0.1524
-track("/USB3_A1_RX_P",[(86.0,84.2),(86.0,83.85),(85.6,83.45),(81.4,83.45),(81.0,83.05),(81.0,82.7)],SSW)
-track("/USB3_A1_RX_N",[(88.0,84.2),(88.0,83.6),(87.53,83.13),(81.82,83.13),(81.5,82.81),(81.5,82.7)],SSW)
+# On past U25 to U7. Straight over lands 7 and 6, which the schematic ties to this pair (symbol variant TPD4E02B04_FT, U25 only)
+def offset_path(pts,d):
+    """Miter-joined parallel path, d to the left of travel."""
+    out=[]
+    for i,p_ in enumerate(pts):
+        a_=pts[i-1] if i else p_; b_=pts[i+1] if i<len(pts)-1 else p_
+        def nrm(u,v):
+            L=math.hypot(v[0]-u[0],v[1]-u[1]); return (-(v[1]-u[1])/L,(v[0]-u[0])/L)
+        if i==0: n=nrm(p_,b_); out.append((p_[0]+d*n[0],p_[1]+d*n[1]))
+        elif i==len(pts)-1: n=nrm(a_,p_); out.append((p_[0]+d*n[0],p_[1]+d*n[1]))
+        else:
+            n1,n2=nrm(a_,p_),nrm(p_,b_); m_=(n1[0]+n2[0],n1[1]+n2[1]); k_=d/(1+n1[0]*n2[0]+n1[1]*n2[1]); out.append((p_[0]+k_*m_[0],p_[1]+k_*m_[1]))
+    return out
+H=0.15875
+# J4 lands converge symmetrically to x=87, the pair turns as a pair, crosses U25's lands 4/7 and 5/6 straight, and runs on to U7
+BRK=[(87.0,83.1),(87.0,82.9),(86.6,82.5),(82.9,82.5),(82.5,82.1),(82.5,81.95)]
+RUN=[(82.5,80.35),(82.5,77.9),(80.0,75.4),(80.0,70.6),(76.6,67.2),(76.6,66.9)]
+bP,bN,rP,rN=offset_path(BRK,-H),offset_path(BRK,H),offset_path(RUN,-H),offset_path(RUN,H)
+track("/USB3_A1_RX_P",[(86.0,84.2),(86.0,bP[0][1]+bP[0][0]-86.0)]+bP+[(82.25,81.95-(bP[-1][0]-82.25)),(82.25,80.35+(rP[0][0]-82.25))]+rP+[(76.4,rP[-1][1]-(rP[-1][0]-76.4)),(76.4,66.2)],SSW)
+track("/USB3_A1_RX_N",[(88.0,84.2),(88.0,bN[0][1]+88.0-bN[0][0])]+bN+[(82.75,81.95-(82.75-bN[-1][0])),(82.75,80.35+(82.75-rN[0][0]))]+rN+[(76.8,rN[-1][1]-(76.8-rN[-1][0])),(76.8,66.2)],SSW)
 o.append("(embedded_fonts no)"); o.append(")")
 open(sys.argv[2],"w").write("\n".join(o)+"\n")
 # Placement report for the review
