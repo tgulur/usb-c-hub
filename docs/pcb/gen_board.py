@@ -135,10 +135,10 @@ put("C306",19.23,44.07,90); put("C308",18.89,46.95,180); put("C307",18.89,48.65,
 # U10 control parts, each in line with its pin. Their ground pads join the AGND star, not the power ground.
 for ref,x,r_ in (("R309",20.45,90),("C324",21.4,90),("R308",22.35,90),("R307",23.3,90),("R303",24.25,90)): put(ref,x,44.35,r_)
 put("C323",20.9,42.8,0); put("R302",24.25,42.4,270)
-put("C322",23.5,51.4,270); put("R306",24.55,51.4,270); put("R305",22.4,51.85,270); put("R304",21.45,52.5,90); put("R310",25.5,53.84,0)
+put("C322",23.5,51.4,270); put("R306",24.55,51.4,270); put("R305",22.55,51.85,270); put("R304",22.0,54.0,90); put("C325",21.45,51.83,270); put("R310",25.5,53.84,0)
 put("R301",28.7,44.1,0); put("R340",28.2,41.15,90); put("R341",29.2,41.15,90)
 put("C350",28.7,39.7,0); put("U36",28.7,37.5,0); put("C351",31.66,36.55,0)
-for b in ((11.9,51.8,20.2,55.9),(11.9,58.9,20.2,63.6),(24.2,49.6,33,51.6),(18.4,40.85,24.8,45.5),(20.8,50.4,26.8,54.4),(32.3,41.9,36,46.3)): OCC["F"].append((b,"power pour"))
+for b in ((11.9,51.8,20.2,55.9),(11.9,58.9,20.2,63.6),(24.2,49.6,33,51.6),(18.4,40.85,24.8,45.5),(20.8,50.4,26.8,55.5),(32.3,41.9,36,46.3)): OCC["F"].append((b,"power pour"))
 for i,n in enumerate(range(313,321)):
     put(f"C{n}",38.0+(i%2)*10.0,38.5+(i//2)*5.6,0)
 # Pass 2 port switches: OUT toward the connector with the bulk cap between them
@@ -312,7 +312,7 @@ band=[(x0,yb),(x1,yb),(x1,H),(x1-2,H),(x1-2,yb+2),(x0+2 if x0>0 else 2,yb+2),(x0
 o.append(keep("J7 chassis barrier 2 mm",ALLCU,band))
 # Pass 2: the L3 and L4 logic and power pours also stay out of the jack's chassis area inside the barrier
 o.append(keep("J7 chassis area",["In2.Cu","In3.Cu"],[(x0+2,yb+2),(x1-2,yb+2),(x1-2,H),(x0+2,H)]))
-# Pass 2: mounting holes are board-only, so the schematic's 414 parts and 491 nets do not change
+# Pass 2: mounting holes are board-only, so the schematic's 415 parts and 491 nets do not change
 for ref,hx,hy in HOLES:
     t=lambda k,v,yy,lay:f'(property "{k}" {q(v)} (at 0 {yy} 0) (layer "{lay}") (uuid "{U(ref+k)}") (effects (font (size 1 1) (thickness 0.15))))'
     circ=lambda lay,r_,w:f'(fp_circle (center 0 0) (end {r_} 0) (stroke (width {w}) (type default)) (fill no) (layer "{lay}") (uuid "{U(ref+lay)}"))'
@@ -336,7 +336,7 @@ pour("V_HV","F.Cu",[(7.3,58.0),(11.9,58.0),(11.9,57.65),(19.0,57.65),(19.0,63.3)
 pour("GND","F.Cu",[(10.9,53.15),(19.0,53.15),(19.0,56.95),(10.9,56.95)],"F PGND input")
 pour(RAW,"F.Cu",[(24.5,47.3),(24.5,46.2),(25.0,46.1),(25.0,42.3),(26.35,42.3),(26.35,45.9),(32.1,45.95),(32.1,47.3)],"F PORT_RAW")
 pour("GND","F.Cu",[(24.5,48.2),(32.1,48.2),(32.1,51.6),(25.2,51.6),(25.2,49.3),(24.5,49.3)],"F PGND output")
-pour("5V_PORT","F.Cu",[(32.2,42.3),(36.0,42.3),(36.0,45.9),(32.2,45.9)],"F 5V_PORT")
+pour("5V_PORT","F.Cu",[(31.7,42.3),(36.0,42.3),(36.0,45.9),(31.7,45.9)],"F 5V_PORT")
 pour(RAW,"B.Cu",[(21.2,45.4),(23.7,45.4),(23.7,47.25),(24.7,47.25),(24.7,46.4),(32.1,46.4),(32.1,47.35),(25.0,47.35),(24.7,47.9),(24.0,48.1),(21.2,48.1)],"B VOUT area")
 # Stitching vias, every transition at least 5
 for x in (12.6,13.8,15.0,16.2,17.4,18.6):
@@ -364,13 +364,16 @@ track(SW1,[(20.05,49.05),(19.75,49.2),(19.5,49.55)],0.2); via(SW1,19.5,49.55)
 track(SW1,[(19.5,49.55),(18.41,49.3),(18.41,48.8)],0.2)
 # Gates. Q4 runs on top beside the PGND pour; Q3 and its SW1 return run together on B.Cu, as in TI's example
 track(PR+"Q4_G",[pinxy("Q4","4"),(18.0,52.675),(20.5,50.2)],0.35); track(PR+"Q4_G",[(20.5,50.2),(20.513,49.95)],0.2)
-track(PR+"Q3_G",[(21.0,49.95),(21.0,50.85)],0.2); via(PR+"Q3_G",21.0,50.85)
-track(PR+"Q3_G",[(21.0,50.85),(11.2,50.85),(4.75,57.3),(4.75,62.2)],0.3,"B.Cu"); via(PR+"Q3_G",4.75,62.2); track(PR+"Q3_G",[(4.75,62.2),pinxy("Q3","4")],0.25)
+track(PR+"Q3_G",[(21.0,49.95),(21.0,50.4),(20.9,50.7)],0.2); via(PR+"Q3_G",20.9,50.7)
+track(PR+"Q3_G",[(20.9,50.7),(20.75,50.85),(11.2,50.85),(4.75,57.3),(4.75,62.2)],0.3,"B.Cu"); via(PR+"Q3_G",4.75,62.2); track(PR+"Q3_G",[(4.75,62.2),pinxy("Q3","4")],0.25)
 track(SW1,[(19.5,49.55),(19.5,50.4),(11.0,50.4),(5.4,56.0),(4.9,56.0)],0.3,"B.Cu"); via(SW1,4.9,56.0)
 # VIN, EN, PG, DITH, FSW
-track("V_HV",[(21.5,50.0),(21.55,51.2)],0.25); via("V_HV",21.55,51.2)
-track(PR+"BB_EN",[(22.0,50.0),(22.0,50.85),pinxy("R305","1")]); track(PR+"BB_EN",[pinxy("R305","1"),(21.9,51.6),pinxy("R304","2")])
-track("V_HV",[pinxy("R304","1"),(21.45,53.7)],0.2); via("V_HV",21.45,53.7)
+# C325 is pin 3's own bypass: pin, then capacitor, then L4; its ground goes straight to L2, not to the AGND bus
+c25a,c25b=pinxy("C325","1"),pinxy("C325","2")
+track("V_HV",[(21.5,50.0),(21.5,50.6),c25a],0.25); track("V_HV",[c25a,(20.95,51.35)],0.25); via("V_HV",20.95,51.35)
+track("GND",[c25b,(20.95,52.4)],0.25); via("GND",20.95,52.4); track("GND",[c25b,(21.2,52.9)],0.25); via("GND",21.2,52.9)
+track(PR+"BB_EN",[(22.0,50.0),(22.0,50.85),pinxy("R305","1")]); track(PR+"BB_EN",[(22.0,50.85),pinxy("R304","2")])
+track("V_HV",[pinxy("R304","1"),(22.0,55.1)],0.2); via("V_HV",22.0,55.1)
 PGNET="/PORT_RAIL_PG"; u39=pinxy("U39","10")
 track(PGNET,[(22.5,50.0),(22.5,50.35),(22.72,50.62)]); via(PGNET,22.72,50.62)
 track(PGNET,[(22.72,50.62),(22.72,53.4),(26.4,53.4),(26.4,53.84)],0.15,"In2.Cu"); via(PGNET,26.4,53.84)
@@ -409,6 +412,14 @@ track(RAW,[(r1[0]+0.56,RP[1]),RP]); via(RAW,*RP); via(RAW,*ISPV); track(RAW,[(23
 track("5V_PORT",[(r2[0]-0.56,RN[1]),RN]); via("5V_PORT",*RN); via("5V_PORT",*ISNV); track("5V_PORT",[(23.95,46.325),ISNV])
 track(RAW,[RP,(25.85,43.05),(23.85,45.05),(23.85,46.55),ISPV],0.15,"In2.Cu")
 track("5V_PORT",[RN,(26.0,43.35),(24.3,45.05),ISNV],0.15,"In2.Cu")
+# Remaining stage ties: U36, C351, C321, R310
+u36=pinxy("U36","2"); track("GND",[u36,(26.65,u36[1])],0.25); via("GND",26.65,u36[1])
+u5=pinxy("U36","5"); c51=pinxy("C351","1"); c52=pinxy("C351","2")
+track("3V3",[u5,c51],0.25); track("3V3",[u5,(29.5,36.0),pinxy("C334","1")],0.25)
+track("GND",[c52,(c52[0],35.95)],0.25); via("GND",c52[0],35.95)
+c1,c2=pinxy("C321","1"),pinxy("C321","2")
+track("5V_PORT",[c1,(33.68,39.3)],0.25); track("GND",[c2,(31.85,c2[1])],0.25); via("GND",31.85,c2[1])
+r10=pinxy("R310","1"); track("3V3",[r10,(24.55,54.35)],0.2); via("3V3",24.55,54.35); track("3V3",[(24.55,54.35),(24.55,62.2)],0.2,"In2.Cu")
 # The ISN vias must not join the L4 5V_PORT plane, or load current would share the sense path
 for n_,c_ in (("RN",RN),("ISN",ISNV)):
     o.append(keep("ISN antipad "+n_,["In3.Cu"],[(c_[0]-0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]+0.45),(c_[0]-0.45,c_[1]+0.45)]))
