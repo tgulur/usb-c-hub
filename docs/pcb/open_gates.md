@@ -15,10 +15,15 @@ Nothing here is closed by DRC. No release for fabrication.
 | C325 effective capacitance at 20 V | Not verified; the maker's page failed to load | Maker's DC-bias data |
 | Decouplers by device pin and routed return | Not started | Audit as each block routes |
 | ESD by exposed path | Worst pin 9.0 mm by straight line | Review as each connector routes |
-| Skew of `USB3_A1_RX` | 1.62 mm in CAD, open | Hub maker's budget, see report |
-| Lane reversals, see `pair_order_audit.txt` | 13 plus 2 TX by hand | Lane by lane |
+| Skew of `USB3_A1_RX` | 0.00 mm in CAD land to land; electrical residual unknown | Signal-integrity review |
+| Lane reversals, see `pair_order_audit.txt` | 15 reversal, 4 ESD order; no swaps made | Lane by lane, device evidence |
+| Other ESD parts on the old footprint | Mismatch with TI land pattern found | Decision, then footprint change |
+| TPD4E05U06 land pattern | Not compared | TI drawing |
+| Molex 105450 footprint | Drawing not obtained | Maker's drawing |
+| Other AC-cap pairs: C401 to C414, C1020/21 | Split, not reviewed | Placement review |
+| USB 2.0 route under RX at J4 | Not drawn | Routed example |
 | Impedance from the fab's calculator | Not run | Calculator, then update rules |
 | Fab and assembly review | Not started | `fab_questions.md` |
 | 977 ERC library warnings; 12 ignored DRC checks | Open | Restore libraries; silkscreen pass; disposition each |
-| 2 isolated L3 rails, 1,076 missing links | Open | Routing |
+| 2 isolated L3 rails, 1,076 missing links | Open; copper count is a progress metric | Routing, final KiCad checks |
 | J7/H3 and plug access | Provisional; no enclosure exists | Real plug; enclosure design if one is made |

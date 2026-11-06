@@ -15,7 +15,7 @@ The fab is chosen. Nothing below is confirmed by written reply or by a DFM revie
 | Filled, capped vias | Published as the free default for 6 to 20 layers | Must be confirmed on the actual order screen |
 
 ## Calculator run still to do
-The Backplane browser closed mid-run, so no calculator output exists yet. Inputs: Rigid, 6 layers, 1.6 mm, inner 0.5 oz, outer 1 oz, mil. Type differential, non-coplanar.
+The Backplane browser is still closed to this thread, so no calculator output exists yet. Inputs: Rigid, 6 layers, 1.6 mm, inner 0.5 oz, outer 1 oz, mil. Type differential, non-coplanar.
 | Target | Signal / ref | Spacing to try |
 |---|---|---|
 | 90 ohm | L1 / L2 | 6.5 mil |

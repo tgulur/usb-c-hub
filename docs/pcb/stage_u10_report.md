@@ -1,102 +1,115 @@
-# Stage U10 review candidate (2026-11-05)
+# Stage U10 review candidate, revision 2 (2026-11-05)
 
-Status: provisional routing candidate for review. **Not promoted to the canonical board.** Not electrical, high-speed, manufacturing or full-board sign-off.
-Candidate files: `build/review/`, git branch `review/stage-u10-cleanup`. Hand figures are estimates; CAD lengths are measured from tracks and exclude package and pad interiors.
+Status: **not promoted.** Isolated in `build/review/` and git branch `review/stage-u10-cleanup`. Canonical board and schematic unchanged. Not high-speed, power or fabrication sign-off.
 
-## Checks on the candidate
+## Checks on this revision
 | Check | Result |
 |---|---|
-| Netlist | 415 parts, 489 nets. Two no-connect nets are gone because U25 lands 6 and 7 joined RX_N and RX_P |
-| ERC | 0 errors, 977 library warnings |
-| DRC, zones filled | 0 errors, 0 parity, 2 warnings (`L3 1V15`, `L3 1V2`) |
-| Missing links, from copper | 1,076. Method: `connectivity.py` joins pads, tracks, vias and filled zones net by net. A track connects to a pad if its end is in the pad or it crosses the pad centre. Scope: whole board. It replaces KiCad's list, which stops at 499 |
-| Project rules | 0 differences |
-| U10 block, `check_u10_block.py` | 0 failures: single AGND tie, sense vias clear of same-net pours, four via-in-pad holes |
+| Netlist | 415 parts, 489 nets |
+| ERC | 0 errors, 976 library warnings (571 symbol, 405 footprint) |
+| Schematic-to-board parity | 0 issues |
+| DRC, zones filled | 0 errors; warnings: `L3 1V15`, `L3 1V2` isolated |
+| Copper connectivity | 1,076 missing links, a progress metric only, not a replacement for final KiCad connectivity and DRC |
+| U10 block check | 0 failures |
+| J7 band | 0 crossings; pads in band C1026, R1008 only |
+| Route quality | Off-grid segments 4; odd bends 0; hairpins 0; 13 short jogs, all pair fans and pad entries |
 
-## Routing-quality gate
-The screenshot you mentioned did not reach this thread, so this review used native board coordinates and per-net data. `route_quality.py`, over all routed copper:
-| Measure | Before | After |
+The 12 ignored DRC checks stay ignored and open, with the same counts as before.
+
+## Before and after
+`canonical` is the current board. It only routed J4 to U25, so its pair figures are not comparable with the full path. `previous` is the first candidate. `revised` is this one.
+
+| Measure | canonical | previous | revised |
+|---|---|---|---|
+| Buck loop area, mm2 | 27.8 | 27.8 | 27.8 |
+| Buck loop path, mm | 20.2 | 20.2 | 20.2 |
+| Output loop area, mm2 | 5.0 | 5.0 | 5.0 |
+| Output loop path, mm | 9.6 | 9.6 | 9.6 |
+| Q3 gate length, mm | 25.4 | 25.43 | 25.43 |
+| Q4 gate length, mm | 10.37 | 10.38 | 10.38 |
+| SW2 bridge track width, mm | [0.25] | [0.25] | [0.25] |
+| SW1 top copper, mm2 | 53.7 | 53.7 | 53.7 |
+| SW2 top copper, mm2 | 7.2 | 7.2 | 7.2 |
+| Pin 11 stub width, mm | [0.25] | [0.25] | [0.25] |
+| R301 pad 1 sense taps | [(26.3, 42.9), (26.3, 44.1)] | [(26.3, 42.9), (26.3, 44.1)] | [(26.3, 42.9), (26.3, 44.1)] |
+| R301 pad 2 sense taps | [(31.1, 43.35), (31.1, 44.1)] | [(31.1, 43.35), (31.1, 44.1)] | [(31.1, 43.35), (31.1, 44.1)] |
+| L2 copper around U10 stage, % | 96.2 | 96.2 | 96.2 |
+| Pair: P, N CAD length, mm | (6.03, 7.54) | (24.44, 26.05) | (24.92, 24.92) |
+| Pair: N minus P, mm | 1.506 | 1.616 | 0.0 |
+| Pair: estimated skew, ps | 8.9 | 9.6 | 0.0 |
+| Pair: widths, mm | [0.1524] | [0.1524] | [0.1524] |
+| Pair: gap at design pitch, % of P | 63 | 80 | 82 |
+| Pair: gap min, median, max, mm | (0.168, 0.168, 0.918) | (0.165, 0.165, 0.918) | (0.165, 0.165, 1.445) |
+| Pair: L2 samples, voids | (683, 0) | (2537, 0) | (2502, 0) |
+| Pair: unintended stub ends, P and N | {'P': 0, 'N': 0} | {'P': 0, 'N': 0} | {'P': 0, 'N': 0} |
+
+The pair is 2,502 samples on continuous L2. The gap is at the design value for 82% of P's length; the rest is the deliberate fan at J4, U25 and U7. No power pour, power track width or Kelvin tap changed.
+
+## Skew
+Breakout rework fixed it, with no meander. J4's lands now converge symmetrically to x = 87, and the pair turns coupled. U25 and U26 moved up 1 mm to make room for that.
+- CAD length, corresponding J4 land to U7 land: P 24.92 mm, N 24.92 mm.
+- This excludes delay inside J4's contacts, U25's capacitance and U7's package and die. None of those was found published, and U25's and U7's are equal or unknown, not measured. The residual electrical skew is unknown.
+- The gate stays open for signal-integrity review. TI's 5 mil is a recommendation, not a USB7206 limit. No USB7206 figure was found: the hub maker's AN26.2 download was refused, and the 58-page datasheet copy has no skew or polarity guidance.
+- Trade-off: exposed J4-to-U25 trace is 8.18 mm on each line, up from about 6 to 7.5 mm. TX should improve because U25's TX lands are now centred on J4.8 and J4.9, but TX is not routed.
+
+## U25 land pattern, against TI DQA0010A (drawing 4220328/A)
+**The previous footprint did not match TI's.** U25 now uses `usb-c-hub-out:USON-10_TI_DQA0010A`.
+| Item | TI | KiCad USON-10 used before | New footprint |
+|---|---|---|---|
+| Pitch | 0.5 mm | 0.5 | 0.5 |
+| Row centres | 0.835 mm | 0.77 | 0.835 |
+| I/O and NC land | 0.565 x 0.2 mm | 0.55 x 0.3 | 0.565 x 0.2 |
+| GND lands 3, 8 | 0.565 x 0.4 mm | 0.55 x 0.3 | 0.565 x 0.4 |
+| Corner radius | 0.05 mm | Library ratio | 0.05 |
+| Numbering, top view | 1 to 5 one side, 6 to 10 opposite | Same | Same |
+| Mask | Non-mask-defined preferred, opening 0.07 max | Board mask expansion 0 | Same |
+| Paste, 0.1 mm stencil | Lands 1:1; lands 3, 8 at 0.36 tall | 1:1 all | Matches TI |
+| Body | 2.5 x 1.0 mm nominal | Same | Same |
+
+- **4 to 7, 5 to 6:** opposite each other at the same X, as in TI's top view and on the board. Tied externally in copper and schematic; no link inside the part is implied. Lands 9 and 10 stay no-connect. TX is not routed through U25 yet.
+- **P and N stay separate:** P is U7.39, J4.6, U25.4, U25.7. N is U7.40, J4.5, U25.5, U25.6. Copper-derived, one group each.
+- **Not copied to other parts:** U19, U20, U22, U23, U27 and the rest keep the old footprint and symbol. They share the same mismatch, which needs a decision. TPD4E05U06 also uses the old footprint and its land pattern has not been compared.
+
+## Changed footprints: all 21, against the canonical board
+| Class | Parts | Why |
 |---|---|---|
-| Segments off the 45-degree grid | 41 | 4 |
-| Bends other than 45 or 90 degrees | 32 | 0 |
-| Hairpins | 2 | 0 |
-| Vias | 118 | 118 |
+| Rotation | U20, U23 | 180 degrees, fixes ESD pin order against J2, J3, U4, U5 |
+| TX cap pairs | C724 to C733 (10) | Side by side at U7 pins |
+| Breakout | U25 (+1.25, -1.0 mm, and new footprint), U26 (+0.8, -1.0 mm) | Removes breakout skew; U25 centres TX on J4 |
+| U10 nudges | R302, R303, R307, R308, R309, C323, C324 (0.2 mm or less) | Direct 45-degree exits |
+| Incidental | **None** | 33 parts the auto-placer would have moved are held at canonical positions |
 
-Segments rose from 131 to 145 only because the RX pair was extended. Before/after views: `build/renders/stage_u10/before_*.png`, `after_*.png`.
-Neither power necks nor loops changed: pours are the same, gate lengths stayed Q3 25.4 mm and Q4 10.4 mm, and sense taps stayed on the pads. Control row and C323 moved 0.2 mm or less to fit direct 45-degree exits for ILIM, MODE and FB.
+D701 and R330 are back at their canonical places, so their longer distances are gone. Their placement is still not specifically reviewed.
+Two earlier moves were reworked: C724 to C727 moved to x = 68.4 to stay clear of C723, and C732/C733 moved to y = 51.4 to stay clear of R715.
 
-### Odd routes that remain
-| Route | Why it stays |
-|---|---|
-| BB_SW2, (20.4, 47.75) to (21.4, 48.0), 0.25 mm | Bridges pin 21 to bar 25, whose centres differ by 0.25 mm. A 45-degree version comes too close to pin 22 |
-| ISN stub, (23.95, 46.33) to (24.3, 45.95) | Fixed by pin 13 and its sense via; sits beside C309 |
-| ISP stub, (23.95, 46.88) to (24.2, 46.9) | Pin 12 to its sense via, which must stay clear of the PORT_RAW pour |
-| Q3 gate stub, (4.75, 62.2) to Q3.4 | 0.06 mm offset from via to pad centre |
-| RX_N short jogs at U7 and U25 | Pair goes from 0.4 and 0.5 mm pad pitch to its 0.3175 mm pitch |
+## TX AC caps, U7 chains
+| U7 pins | Caps | Goes to | Cap pair centred on pins | Exit length P, N |
+|---|---|---|---|---|
+| TX1, 7/8 | C724/C725 | U8, Ethernet bridge | Yes | 1.28, 1.28 mm |
+| TX2, 16/17 | C726/C727 | U4, J2 | Yes | 1.28, 1.28 |
+| TX3, 29/30 | C728/C729 | U5, J3 | Yes | 2.68, 2.68 |
+| TX4, 36/37 | C730/C731 | U25, J4 | Yes | 2.68, 2.68 |
+| TX5, 83/84 | C732/C733 | U27, J5 | Yes | 2.28, 2.28 |
 
-## ESD straight-through, U25 only
-- New symbol `usb-c-hub-ports:TPD4E02B04_FT`, in the project library and sheet. Pins 6, 7, 9, 10 are passive rather than no_connect. Other ESD parts keep the original symbol.
-- Map, checked against TI's top-view pinout and the board's land coordinates: 1 and 10, 2 and 9, 4 and 7, 5 and 6 sit opposite each other at the same X. No internal link is assumed.
-- Only lands crossed by a signal are tied: 7 to RX_P, 6 to RX_N. Lands 9 and 10 stay flagged no-connect. TX is not routed through U25 yet.
-- TI land dimensions were not compared with the footprint.
-- Copper proof: P net one group, U7.39, J4.6, U25.4, U25.7. N net one group, U7.40, J4.5, U25.5, U25.6.
+All five sit on the U7 transmitter side of their link. No hub-maker text requiring a particular distance was found, so that part stays open. Figures are pad distances, not routes. Not moved: C401/C402 (8.29 mm apart), C403/C404, C405 to C414, C1020/C1021. Those pairs still need the same review, including which end transmits.
 
-## Placement blockers
-- U20, U23 rotated 180 degrees. Their reversal is gone: C1 and C2 RX2 and TX2 lanes now read OK.
-- TX AC caps pulled into side-by-side pairs at their U7 pins: C724/5, C726/7, C728/9, C730/1, C732/3, pad 1 toward U7, 1.02 mm pitch. Before, C726 and C727 were about 10 mm apart. Whether the hub maker wants these near the transmitter was not confirmed; no USB7206 layout guide was found.
-- Side effect: 29 auto-placed parts moved. Largest increases to their nearest pin: D701 3.99 to 5.76 mm, R330 2.42 to 3.97 mm. These are unreviewed and need a look when that block routes.
-- Worst ESD straight-line distances are unchanged and still need review by exposed path: U27 to J5 9.0 mm, U41 to J6 8.9, U33 to J6 8.6, U40 to J6 8.2.
-
-## Pair order, reconciled
-The earlier 15 of 33 (end to end) and 36 of 75 (part to part) were different counts. The 75 spans treated ESD parts as ends, which double-counted and misread them. `audit_pair_order.py` now works per lane and treats ESD parts as crossed. Current result, `build/review/pair_order_audit.txt`, 33 lanes:
-| Verdict | Count | Lanes |
+## Pair order
+The audit now follows AC caps. `pair_order_audit.txt`, 42 lanes: OK 22; ESD order 4; reversal 15; not traced 1 (INA sense, which is not a lane).
+Previously untraced lanes are now followed: USB3_A1_TX and J1_TX2 OK; USB3_A2_TX and J1_TX1 ESD order at U27 and U44. **No P/N swap was made and this audit authorises none.**
+| Group | Lanes | Position |
 |---|---|---|
-| OK | 14 | Includes USB3_A1_RX, C1 and C2 RX2 and TX2, TMDS, MDI0, MDI2 |
-| ESD order | 2 | J1_RX1 at U44, USB3_A2_RX at U27 |
-| Reversal | 13 | C1 and C2 RX1, TX1; USB3_C1_RX, USB3_C2_RX; MDI1, MDI3; USB 2.0 five lanes |
-| Not two ends | 4 | J1_TX1, J1_TX2, USB3_A1_TX, USB3_A2_TX; their other end is past caps |
+| USB 2.0 | A1, A2, C1, C2, UP | Polarity must be physically correct. TI lists reversal as not allowed. A layer-swap crossing is needed; for A1, it passes under the RX run at J4, but no route has been drawn, so routability is not shown |
+| SuperSpeed | C1, C2 RX1, TX1 at J2, J3; USB3_C1/C2 RX, TX at U7 | TI's general note allows SS polarity reversal. No USB7206 or HD3SS3220 statement was checked. Evidence needed per device |
+| Ethernet | MDI1, MDI3 | Separate review, PHY-specific |
 
-P/N labels: J2 and J4 pin names match the USB-C and USB-A pin functions in the netlist. Footprint order was not compared with the connector makers' drawings. Lanes through AC caps have different net names, so the audit does not follow them. By hand: USB3_C1_TX and USB3_C2_TX are reversals; USB3_A1_TX is OK.
-Nothing has been swapped. TI SLLA414A lists polarity reversal allowed on USB SS TX and RX and not allowed on USB 2.0 or HDMI. Each swap would still need verifying at the receiver.
+### Connector footprints against makers' views
+- J4, J5: Hroparts U-A-39SS-W-1. Drawing's order 9, 1, 8, 2, 7, 3, 6, 4, 5 at 1.00 mm pitch and 1.60 x 0.70 mm lands matches the footprint, with the PCB edge on the same side. Pin functions are per the USB-A standard; the drawing does not name them.
+- J1, J2, J3, J8: Molex 105450-0101. The drawing could not be downloaded. Still open.
 
-## Representative path, USB3_A1_RX, J4 to U25 to U7
-- F.Cu over L2, no layer change, no vias, so no return vias are needed.
-- CAD length: P 24.44 mm, N 26.05 mm, skew **1.62 mm, about 9.6 ps** at an estimated 5.94 ps/mm. J4 to U25 is the source; U25 to U7 is 18.41 and 18.52 mm. Package and pad interiors are not included.
-- Geometry: 0.1524 mm width, 0.1651 mm gap, not yet from the fab's calculator.
-- Reference: 2,537 samples along both tracks, no L2 void. L3 is 3V3 and L4 is 5V_PORT beneath L2; L2 is the reference, so their boundaries do not matter here.
-- No serpentine was added. Budget found: TI SLLA414A recommends 5 mil (0.127 mm), so this exceeds that guidance by about 13 times. That is a generic figure. No USB7206 number was found.
+## Fab and calculator
+**Calculator not run: the browser is still closed to this thread.** No width was invented. The 0.1524 / 0.1651 mm geometry stays provisional and must not be copied to other lanes. Selected code and exact inputs are in `fab_questions.md`.
 
-## Power path at worst simultaneous load
-Assumed: 4.8 A in ports (1.5, 1.5, 0.9, 0.9 A). `plane_drop.py` solves L4 as a resistor grid.
-| Element | Drop, USB-C at 1.5 A | Note |
-|---|---|---|
-| R301 | Inside the loop | FB reads after the shunt, so its 50 mV at 5 A does not reduce the plane |
-| L4 plane, 15.2 um | about 9 mV | About 4 mV at 35 um. Antipads are not modelled, so this leans optimistic |
-| TPS2553 DBV | 128 mV at 85 mOhm typical; 203 mV at 135 mOhm maximum over temperature | Dominant term |
-| Switch output, connector VBUS, return copper | Not routed | Budget left, below |
+## Still open
+See `open_gates.md`: C325 DC-bias, J7 plug access, 5 A, startup, FRS, via-in-pad manufacture, power necks, thermal, ignored checks, library warnings.
 
-From 5.15 V at the plane, worst case gives about 4.94 V at the switch output. That leaves about 190 mV to 4.75 V before setpoint tolerance (about 0.08 V), so about 110 mV for output copper, connector, cable-side contact and transients. This is an estimate, and FRS dip is a separate, larger problem.
-
-L4 is 15.2 um in KiCad, though described as heavy. Its DC drop is not the main problem, but its heating and via current should be judged on the fab's real copper.
-
-Still gates, not closed by this: 5 A limit margin, startup from a 3 A source into 2640 uF, FRS dip at the connector, longer sink-path intervals (`docs/netlists/sheet-3.md`), and thermal checks on the SW2 neck and pin 11 stub. None is validated.
-
-## J7 band, `audit_j7_band.py`
-Boundary now comes from the board's own keepouts, with exact track, via and pad geometry. 131 tracks and 118 vias: 0 crossings. Pads in band: C1026 and R1008 only. Named future crossings: 3V3, J7_YEL, J7_ORN, J7_GRN, each with a return and 0.5 mm clearance rule. Plug access remains provisional. No L2/L5 CHASSIS pour, no chassis or enclosure assumed.
-
-## Ignored DRC checks
-| Check | Count | Disposition needed |
-|---|---|---|
-| `lib_footprint_issues` | 199 at last count | Library table; fix configuration, re-run |
-| `lib_footprint_mismatch` | Not reached | Runs after the line above |
-| `silk_over_copper`, `silk_overlap` | 62, 41 at last count | Silkscreen pass |
-| `silk_edge_clearance`, `text_height`, `text_thickness` | 0 each at last count | Enable at silkscreen pass |
-| `missing_courtyard`, `track_not_centered_on_via`, `tuning_profile_track_geometries`, `footprint_filters_mismatch`, `footprint_type_mismatch` | Not counted | Review each at sign-off |
-
-## Stackup
-The fab's code 06161H-3313 is selected from its published table. KiCad's L3-L4 prepreg was wrong at 0.15 mm, and is now 0.1088 mm (Dk 4.16). L1-L2 is unchanged. `fab_questions.md` holds the configuration, via review, calculator inputs and open questions. Calculator output is still missing, and net class widths are unchanged until it exists.
-
-## Not done
-Calculator run. Fab replies. C325 capacitance data. Library configuration. Other pairs and rails. Tracker: `open_gates.md`.
-
-Sources: [TI SLLA414A](https://www.ti.com/lit/an/slla414a/slla414a.pdf), [TI TPD4E02B04](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf), the fab's published impedance and via-in-pad pages.
+Sources: [TI SLLA414A](https://www.ti.com/lit/an/slla414a/slla414a.pdf), [TI TPD4E02B04](https://www.ti.com/lit/ds/symlink/tpd4e02b04.pdf), Hroparts U-A-39SS-W-1 drawing through the fab's parts listing, [USB7206C datasheet copy](https://www.farnell.com/datasheets/4807606.pdf).

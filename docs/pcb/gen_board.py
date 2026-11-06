@@ -173,7 +173,12 @@ host("U13",*rng("C",401,419),"R401","R402",*rng("R",405,409))
 host("U9",*rng("C",501,515),*rng("R",501,510),"Y3","J10")
 host("J6","U33","U40","U41","F601","C601",*rng("R",601,604))
 # TX AC caps: each pair side by side at its U7 pins, pad 1 toward U7, so the pair stays coupled and P/N order is kept
-for ref,x,y,r_ in (("C724",67.5,57.29,180),("C725",67.5,58.31,180),("C726",67.5,60.89,180),("C727",67.5,61.91,180),("C728",72.09,69.0,270),("C729",73.11,69.0,270),("C730",74.75,69.0,270),("C731",75.77,69.0,270),("C732",78.31,51.0,90),("C733",77.29,51.0,90)): put(ref,x,y,r_)
+for ref,x,y,r_ in (("C724",68.4,57.29,180),("C725",68.4,58.31,180),("C726",68.4,60.89,180),("C727",68.4,61.91,180),("C728",72.09,69.0,270),("C729",73.11,69.0,270),("C730",74.89,69.0,270),("C731",75.91,69.0,270),("C732",78.31,51.4,90),("C733",77.29,51.4,90)): put(ref,x,y,r_)
+# Held at their reviewed positions so the cap moves above do not reflow the auto-placer
+for ref,x,y,r_ in [('R703', 65.0, 50.7, 90), ('C341', 58.0, 53.45, 0), ('R724', 80.0, 48.3, 90), ('C342', 54.0, 50.0, 90), ('R715', 78.0, 49.9, 0), ('R706', 60.5, 54.5, 90), ('R718', 83.0, 71.338, 0), ('R707', 85.5, 63.1, 0), ('C723', 67.0, 57.6, 90), ('R704', 62.5, 55.2, 0), ('D701', 66.0, 53.1, 0), ('R723', 63.5, 52.0, 90), ('R727', 87.0, 49.2, 0), ('R719', 83.0, 72.838, 0), ('R331', 61.5, 51.55, 90), ('R330', 61.5, 49.05, 90), ('R709', 85.0, 65.0, 90), ('R721', 81.0, 74.338, 90), ('R711', 85.0, 67.2, 90), ('R725', 78.0, 48.7, 0), ('R714', 84.5, 49.3, 0), ('R713', 80.5, 50.0, 0), ('R720', 85.0, 71.838, 90), ('R716', 82.0, 48.5, 0), ('R717', 84.0, 69.338, 90), ('R728', 76.0, 49.162, 90), ('R708', 82.5, 50.7, 90), ('R705', 63.0, 53.6, 0), ('R726', 82.0, 47.162, 0)]+[('R701', 67.0, 51.1, 0), ('R702', 67.0, 49.6, 0), ('R712', 69.0, 48.162, 90), ('R722', 90.5, 62.8, 0)]: put(ref,x,y,r_)
+# Up 1 mm so the J4 RX pair can converge between its lands and turn with both traces coupled, which removes the breakout skew.
+# U25 sits with its TX lands centred on J4.8 and J4.9; U26 clears it
+put("U25",81.75,81.15,90); put("U26",84.8,81.15,90)
 # Rotated so IO order matches J2, J3 and U4, U5 along the lane
 put("U20",46.0,89.085,270); put("U23",64.0,89.085,270)
 host("U7",*rng("C",701,733),*rng("R",701,728),"D701","Y1")
@@ -430,8 +435,6 @@ for n_,c_ in (("RN",RN),("ISN",ISNV)):
     o.append(keep("ISN antipad "+n_,["In3.Cu"],[(c_[0]-0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]-0.45),(c_[0]+0.45,c_[1]+0.45),(c_[0]-0.45,c_[1]+0.45)]))
 # Representative high-speed escape: USB3_A1_RX, J4 to its ESD channel, 90 ohm class on F.Cu over L2. For review before the rest is routed
 SSW=0.1524
-track("/USB3_A1_RX_P",[(86.0,84.2),(86.0,83.85),(85.6,83.45),(81.4,83.45),(81.0,83.05),(81.0,82.7)],SSW)
-track("/USB3_A1_RX_N",[(88.0,84.2),(88.0,83.6),(87.53,83.13),(81.82,83.13),(81.5,82.81),(81.5,82.7)],SSW)
 # On past U25 to U7. Straight over lands 7 and 6, which the schematic ties to this pair (symbol variant TPD4E02B04_FT, U25 only)
 def offset_path(pts,d):
     """Miter-joined parallel path, d to the left of travel."""
@@ -445,11 +448,13 @@ def offset_path(pts,d):
         else:
             n1,n2=nrm(a_,p_),nrm(p_,b_); m_=(n1[0]+n2[0],n1[1]+n2[1]); k_=d/(1+n1[0]*n2[0]+n1[1]*n2[1]); out.append((p_[0]+k_*m_[0],p_[1]+k_*m_[1]))
     return out
-SSP=0.3175
-RXP=[(76.4,66.9),(76.4,71.0),(79.9,74.5),(79.9,79.0),(81.0,80.1),(81.0,81.0)]
-RXN=offset_path(RXP,-SSP)
-track("/USB3_A1_RX_P",[(76.4,66.2)]+RXP+[(81.0,82.7)],SSW)
-track("/USB3_A1_RX_N",[(76.8,66.2),(76.8,66.8175),RXN[0]]+RXN[1:-1]+[(RXN[-1][0],80.99),(81.5,81.1725),(81.5,82.7)],SSW)
+H=0.15875
+# J4 lands converge symmetrically to x=87, the pair turns as a pair, crosses U25's lands 4/7 and 5/6 straight, and runs on to U7
+BRK=[(87.0,83.1),(87.0,82.9),(86.6,82.5),(82.9,82.5),(82.5,82.1),(82.5,81.95)]
+RUN=[(82.5,80.35),(82.5,77.9),(80.0,75.4),(80.0,70.6),(76.6,67.2),(76.6,66.9)]
+bP,bN,rP,rN=offset_path(BRK,-H),offset_path(BRK,H),offset_path(RUN,-H),offset_path(RUN,H)
+track("/USB3_A1_RX_P",[(86.0,84.2),(86.0,bP[0][1]+bP[0][0]-86.0)]+bP+[(82.25,81.95-(bP[-1][0]-82.25)),(82.25,80.35+(rP[0][0]-82.25))]+rP+[(76.4,rP[-1][1]-(rP[-1][0]-76.4)),(76.4,66.2)],SSW)
+track("/USB3_A1_RX_N",[(88.0,84.2),(88.0,bN[0][1]+88.0-bN[0][0])]+bN+[(82.75,81.95-(82.75-bN[-1][0])),(82.75,80.35+(82.75-rN[0][0]))]+rN+[(76.8,rN[-1][1]-(76.8-rN[-1][0])),(76.8,66.2)],SSW)
 o.append("(embedded_fonts no)"); o.append(")")
 open(sys.argv[2],"w").write("\n".join(o)+"\n")
 # Placement report for the review
