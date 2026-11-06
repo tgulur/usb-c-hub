@@ -109,6 +109,8 @@ Previously untraced lanes are now followed: USB3_A1_TX and J1_TX2 OK; USB3_A2_TX
 ## Fab and calculator
 **Calculator not run: the browser is still closed to this thread.** No width was invented. The 0.1524 / 0.1651 mm geometry stays provisional and must not be copied to other lanes. Selected code and exact inputs are in `fab_questions.md`.
 
+Lateral clearance of the routed pair, `pair_lateral.py`: no pour on F.Cu within 4 mm. Nearest same-layer ground is pad U25.3 at 0.224 mm, at the U25 lands. Nearest other net is pad U7.38 at 0.224 mm, at the U7 lands. So the constant-gap run matches a non-coplanar case today, but the pad regions do not, and a later top-layer GND pour would change this. Any such pour must keep lateral clearance or be calculated as coplanar.
+
 ## Still open
 See `open_gates.md`: C325 DC-bias, J7 plug access, 5 A, startup, FRS, via-in-pad manufacture, power necks, thermal, ignored checks, library warnings.
 

@@ -15,14 +15,24 @@ The fab is chosen. Nothing below is confirmed by written reply or by a DFM revie
 | Filled, capped vias | Published as the free default for 6 to 20 layers | Must be confirmed on the actual order screen |
 
 ## Calculator run still to do
-The Backplane browser is still closed to this thread, so no calculator output exists yet. Inputs: Rigid, 6 layers, 1.6 mm, inner 0.5 oz, outer 1 oz, mil. Type differential, non-coplanar.
-| Target | Signal / ref | Spacing to try |
-|---|---|---|
-| 90 ohm | L1 / L2 | 6.5 mil |
-| 90 ohm | L6 / L5 | 6.5 mil |
-| 100 ohm | L1 / L2 | 8.5 mil |
-| 100 ohm | L6 / L5 | 8.5 mil |
-Record the stackup code it returns and the width. Calculator output is a design input, not a measurement.
+Not run. The Backplane browser is still closed to this thread, and no other session has produced an output. Impedance gate open. The pair stays at a provisional 0.1524 / 0.1651 mm.
+
+Use the fab's current calculator and save the result page or screenshots with the date and full configuration. Settings: Rigid, 6 layers, 1.6 mm, inner 0.5 oz, outer 1 oz, mil, Differential Pair (Non coplanar).
+
+| Case | Target | Signal / ref | Spacing | Returned stackup | Width | Gap | Date |
+|---|---|---|---|---|---|---|---|
+| 1 | 90 ohm | L1 / L2 | 6.5 mil (0.1651 mm) | | | | |
+| 2 | 90 ohm | L6 / L5 | 6.5 mil (0.1651 mm) | | | | |
+| 3 | 100 ohm | L1 / L2 | 8.5 mil (0.2159 mm) | | | | |
+| 4 | 100 ohm | L6 / L5 | 8.5 mil (0.2159 mm) | | | | |
+
+Rules for the result:
+- If the returned code is not 06161H-3313, do not copy widths into KiCad. First compare dielectric thickness, material and copper.
+- A calculator output is a design input, not a measurement. The stackup and geometry still need the fab's DFM and order confirmation.
+- After it arrives: assess the J4 breakout as well as the constant-gap run, update impedance rules deliberately, rerun DRC. Fabrication release stays separate from staged promotion.
+
+### Coplanar or not, for the routed pair
+From `pair_lateral.py`, on the candidate board. The non-coplanar case assumes no close same-layer ground. No top-layer GND pour is near this pair today, but that does not cover the J4 breakout, where lands and the U25 GND lands sit close. See `stage_u10_report.md`.
 
 ## U10 via-in-pad review
 Published requirements read from the fab's article; its table is garbled in extraction, so re-read it on the page.

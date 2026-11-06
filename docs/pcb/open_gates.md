@@ -22,7 +22,7 @@ Nothing here is closed by DRC. No release for fabrication.
 | Molex 105450 footprint | Drawing not obtained | Maker's drawing |
 | Other AC-cap pairs: C401 to C414, C1020/21 | Split, not reviewed | Placement review |
 | USB 2.0 route under RX at J4 | Not drawn | Routed example |
-| Impedance from the fab's calculator | Not run | Calculator, then update rules |
+| Impedance from the fab's calculator | Not run; four cases set out in `fab_questions.md` | Saved output, then update rules deliberately |
 | Fab and assembly review | Not started | `fab_questions.md` |
 | 977 ERC library warnings; 12 ignored DRC checks | Open | Restore libraries; silkscreen pass; disposition each |
 | 2 isolated L3 rails, 1,076 missing links | Open; copper count is a progress metric | Routing, final KiCad checks |
