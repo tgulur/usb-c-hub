@@ -34,6 +34,11 @@ label(pg,14.0,45.2,"Magenta: BOOT1, BOOT2",MAG,.6)
 label(pg,3.0,49.6,"SW1 pour",ORG,.7); label(pg,15.7,45.9-.8+1.6,"SW2",ORG,.6)
 label(pg,21.0,40.5,"Kelvin taps on R301 inner edges",GRN,.55)
 shot(pg,BOX,"top_F.Cu_annotated.png",900)
+pg=top[0]
+label(pg,18.2,53.4,"C325: V_HV via then L4; GND vias to L2",GRN,.4)
+shot(pg,(17.5,41.5,34,55.5),"close_U10_C325_vias_Kelvin.png",1100)
+label(pg,80.5,85.9-1.4,"USB3_A1_RX: P 6.03 mm, N 7.54 mm, F.Cu over L2",GRN,.35)
+shot(pg,(78.5,80.8,89.5,85.8),"close_escape_USB3_A1_RX.png",1200)
 bot=export("b",["B.Cu"]); pg=bot[0]
 label(pg,8,48.7,"Seen from the top. Q3 gate (lower) and SW1 return (upper) run as a pair",BLK,.7)
 label(pg,24.8,45.3,"VOUT area: 2 bar vias + 3 band vias",GRN,.6)

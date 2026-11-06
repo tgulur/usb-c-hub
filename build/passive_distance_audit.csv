@@ -100,6 +100,7 @@ decoupler,C702,B,1.63,U7,18,1V15_CORE
 decoupler,C950,F,1.59,U37,1,5V_PORT
 decoupler,C1010,B,1.57,U8,39,U8_3V3
 decoupler,C952,F,1.53,U37,6,A2_VBUS
+decoupler,C325,F,1.51,U10,3,V_HV
 decoupler,C806,F,1.49,U14,6,C1_VBUS
 decoupler,C856,F,1.49,U15,6,C2_VBUS
 decoupler,C1004,B,1.45,U8,8,U8_1V0
@@ -303,6 +304,7 @@ series/term,R805,F,3.81,U4,23,C1_INT
 series/term,R320,F,3.71,U11,5,MP_FREQ
 series/term,R104,F,3.7,U35,6,SINK_EN
 series/term,R299,F,3.68,U39,12,C_IRQ
+series/term,R304,F,3.65,U10,4,BB_EN
 series/term,R295,F,3.64,U39,13,FRS_TRIG
 series/term,R899,F,3.64,U4,8,3V3
 series/term,L101,F,3.61,U35,12,LM_DRAIN
@@ -328,13 +330,12 @@ series/term,R341,F,2.28,U36,4,INA_N
 series/term,R340,F,2.28,U36,3,INA_P
 series/term,R950,F,2.24,U37,5,A2_ILIM
 series/term,R804,F,2.24,U4,11,C1_DIR
-series/term,R304,F,2.22,U10,4,BB_EN
 series/term,R102,F,2.17,U35,4,LM_SW
 series/term,R306,F,1.99,U10,8,BB_FSW
 series/term,R601,F,1.75,U41,1,HDMI_DDC_SDA
 series/term,R854,F,1.69,U52,5,3V3
+series/term,R305,F,1.6,U10,4,BB_EN
 series/term,R308,F,1.55,U10,17,BB_ILIM
-series/term,R305,F,1.55,U10,4,BB_EN
 series/term,R307,F,1.53,U10,15,BB_MODE
 series/term,R900,F,1.5,U16,5,A1_ILIM
 series/term,R807,F,1.4,U14,5,C1_ILIM
