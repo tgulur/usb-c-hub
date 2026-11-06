@@ -6,33 +6,30 @@ The fab is chosen. Nothing below is confirmed by written reply or by a DFM revie
 | Setting | Value | Status |
 |---|---|---|
 | Layers, thickness | 6, 1.6 mm order thickness | Design input |
-| Stackup code | 06161H-3313 in the fab's list | Selected from its published table; not yet checked in its calculator |
+| Stackup code | 06161H-3313 in the fab's list | Returned by its calculator, as supplied by the reviewer; order confirmation still open |
 | Published build | 35 um outer; 0.0994 mm 3313 (Dk 4.1); 0.55 mm core (4.6); 0.1088 mm 2116 (4.16); 0.55 mm core; 0.0994 mm 3313; 35 um outer; 15.2 um inner copper | KiCad stackup updated to match. About 1.54 mm by layer sum |
 | Copper | 1 oz outer, 0.5 oz inner | Default. 1 oz inner may need a different stackup code |
-| Controlled impedance | To be turned on | Not priced |
+| Controlled impedance | To be turned on | Not priced; order setting not confirmed |
 | Finish | ENIG | From `usb-c-hub.fab.json` |
 | Assembly | To be decided | Open |
 | Filled, capped vias | Published as the free default for 6 to 20 layers | Must be confirmed on the actual order screen |
 
-## Calculator run still to do
-Not run. The Backplane browser is still closed to this thread, and no other session has produced an output. Impedance gate open. The pair stays at a provisional 0.1524 / 0.1651 mm.
+## Impedance results
+Gate closed by review decision on 2026-11-05. Values were supplied by the reviewer from the fab's calculator. No saved calculator page or screenshot is in this project. A calculator output is a design input, not a measurement, and the stackup and geometry still need the fab's DFM and order confirmation.
 
-Use the fab's current calculator and save the result page or screenshots with the date and full configuration. Settings: Rigid, 6 layers, 1.6 mm, inner 0.5 oz, outer 1 oz, mil, Differential Pair (Non coplanar).
+Stackup: 06161H-3313, 6 layers, 1.6 mm, 1 oz outer, 0.5 oz inner. L1-L2 and L5-L6 3313 prepreg 0.0994 mm (3.913 mil), Dk 4.1. L3-L4 2116 prepreg 0.1088 mm, Dk 4.16.
 
-| Case | Target | Signal / ref | Spacing | Returned stackup | Width | Gap | Date |
+| Case | Target | Layer / ref | Returned stackup | Calculator width | Gap | Board rule, and its impedance | Date |
 |---|---|---|---|---|---|---|---|
-| 1 | 90 ohm | L1 / L2 | 6.5 mil (0.1651 mm) | | | | |
-| 2 | 90 ohm | L6 / L5 | 6.5 mil (0.1651 mm) | | | | |
-| 3 | 100 ohm | L1 / L2 | 8.5 mil (0.2159 mm) | | | | |
-| 4 | 100 ohm | L6 / L5 | 8.5 mil (0.2159 mm) | | | | |
+| 1 | 90 ohm | L1 / L2 | 06161H-3313 | 5.55 mil (0.1410 mm) | 6.50 mil (0.1651 mm) | 6.00 mil (0.1524 mm), 86.6 ohm, -3.8% | 2026-11-05 |
+| 2 | 90 ohm | L6 / L5 | 06161H-3313 | 5.55 mil (0.1410 mm) | 6.50 mil (0.1651 mm) | 6.00 mil (0.1524 mm), 86.6 ohm, -3.8% | 2026-11-05 |
+| 3 | 100 ohm | L1 / L2 | 06161H-3313 | 4.72 mil (0.1200 mm) | 8.50 mil (0.2159 mm) | 5.00 mil (0.1270 mm), 97.5 ohm, -2.5% | 2026-11-05 |
+| 4 | 100 ohm | L6 / L5 | 06161H-3313 | 4.72 mil (0.1200 mm) | 8.50 mil (0.2159 mm) | 5.00 mil (0.1270 mm), 97.5 ohm, -2.5% | 2026-11-05 |
 
-Rules for the result:
-- If the returned code is not 06161H-3313, do not copy widths into KiCad. First compare dielectric thickness, material and copper.
-- A calculator output is a design input, not a measurement. The stackup and geometry still need the fab's DFM and order confirmation.
-- After it arrives: assess the J4 breakout as well as the constant-gap run, update impedance rules deliberately, rerun DRC. Fabrication release stays separate from staged promotion.
+Width decision: the reviewer approved either geometry. The existing 0.1524 and 0.1270 mm rules are kept, so the routed pair does not change.
 
-### Coplanar or not, for the routed pair
-From `pair_lateral.py`, on the candidate board. The non-coplanar case assumes no close same-layer ground. No top-layer GND pour is near this pair today, but that does not cover the J4 breakout, where lands and the U25 GND lands sit close. See `stage_u10_report.md`.
+### Coplanar
+Approved as non-coplanar edge-coupled microstrip. `usb-c-hub.kicad_dru` keeps outer-layer GND pours 1.0 mm from USB_SS_90 and DP_HDMI_ETH_100 pairs. The 0.224 mm pad distances at U25.3 and U7.38 are approved as local land escapes under 1.5 mm long.
 
 ## U10 via-in-pad review
 Published requirements read from the fab's article; its table is garbled in extraction, so re-read it on the page.

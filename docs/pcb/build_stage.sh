@@ -3,7 +3,7 @@
 # The canonical board changes only with --promote, and only if the project rules check passes.
 R=${0:A:h:h:h}; KC=${KC:-/Users/tgulur/.backplane-bend/kicad/10.99.0-bp.6/bin/kicad-cli}; S=${STAGE:-/tmp/stage}; P=$R/docs/pcb
 python3 $P/check_project_rules.py $R/usb-c-hub.kicad_pro || exit 2
-mkdir -p $S; cp $R/*.kicad_sch $R/usb-c-hub.kicad_pro $R/sym-lib-table $R/fp-lib-table $S/; rm -rf $S/lib; cp -R $R/lib $S/lib
+mkdir -p $S; cp $R/*.kicad_sch $R/usb-c-hub.kicad_pro $R/usb-c-hub.kicad_dru $R/sym-lib-table $R/fp-lib-table $S/; rm -rf $S/lib; cp -R $R/lib $S/lib
 "$KC" sch export netlist --format kicadsexpr -o $S/x.net $S/usb-c-hub.kicad_sch 2>&1 | grep -iE '^error'
 python3 - $S/x.net <<'PY'
 import re,sys;t=open(sys.argv[1]).read();print("netlist parts",len(re.findall(r'\(comp\s+\(ref',t)),"nets",len(re.findall(r'\(net\s+\(code',t)))

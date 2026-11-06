@@ -17,12 +17,11 @@ Nothing here is closed by DRC. No release for fabrication.
 | ESD by exposed path | Worst pin 9.0 mm by straight line | Review as each connector routes |
 | Skew of `USB3_A1_RX` | 0.00 mm in CAD land to land; electrical residual unknown | Signal-integrity review |
 | Lane reversals, see `pair_order_audit.txt` | 15 reversal, 4 ESD order; no swaps made | Lane by lane, device evidence |
-| Other ESD parts on the old footprint | Mismatch with TI land pattern found | Decision, then footprint change |
-| TPD4E05U06 land pattern | Not compared | TI drawing |
+| TPD4E05U06 land pattern: U17, U18, U21, U24, U26, U28, U41, U55 | Old footprint, row 0.77 mm against TI 0.835 mm. TI shows two drawings, DQA0010A and DQA0010B | Confirm which applies, then change |
+| Finished impedance | Calculator figures only | Fab confirmation; verification method if the link needs it |
 | Molex 105450 footprint | Drawing not obtained | Maker's drawing |
 | Other AC-cap pairs: C401 to C414, C1020/21 | Split, not reviewed | Placement review |
 | USB 2.0 route under RX at J4 | Not drawn | Routed example |
-| Impedance from the fab's calculator | Not run; four cases set out in `fab_questions.md` | Saved output, then update rules deliberately |
 | Fab and assembly review | Not started | `fab_questions.md` |
 | 977 ERC library warnings; 12 ignored DRC checks | Open | Restore libraries; silkscreen pass; disposition each |
 | 2 isolated L3 rails, 1,076 missing links | Open; copper count is a progress metric | Routing, final KiCad checks |

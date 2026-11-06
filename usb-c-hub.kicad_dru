@@ -1,0 +1,6 @@
+(version 1)
+# Keeps outer-layer GND pours 1 mm from the differential pairs, so the pairs stay non-coplanar as calculated
+(rule "HS pair to outer GND pour"
+  (layer outer)
+  (condition "(A.NetClass == 'USB_SS_90' || A.NetClass == 'DP_HDMI_ETH_100') && B.Type == 'Zone' && B.NetName == 'GND'")
+  (constraint clearance (min 1.0mm)))

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-05T18:07:13",
+    "date": "2026-11-05T23:35:20",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -1938,9 +1938,9 @@
                     "description": "Pad 8 [GND] of U19 on F.Cu",
                     "pos": {
                         "x": 92.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "443c5111-3500-58f8-9fa1-eeac8bfd6424"
+                    "uuid": "2be858b2-bd4b-5f56-98b4-935b12f578f3"
                 }
             ],
             "severity": "warning",
@@ -2183,17 +2183,17 @@
                     "description": "Pad 3 [GND] of U19 on F.Cu",
                     "pos": {
                         "x": 92.0,
-                        "y": 139.67
+                        "y": 139.7025
                     },
-                    "uuid": "cfc03d3e-9de7-58f2-b129-fc5ec2c51276"
+                    "uuid": "26068c7d-c469-536e-9e0a-88df102e277d"
                 },
                 {
                     "description": "Pad 8 [GND] of U19 on F.Cu",
                     "pos": {
                         "x": 92.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "443c5111-3500-58f8-9fa1-eeac8bfd6424"
+                    "uuid": "2be858b2-bd4b-5f56-98b4-935b12f578f3"
                 }
             ],
             "severity": "warning",
@@ -2206,9 +2206,9 @@
                     "description": "Pad 3 [GND] of U19 on F.Cu",
                     "pos": {
                         "x": 92.0,
-                        "y": 139.67
+                        "y": 139.7025
                     },
-                    "uuid": "cfc03d3e-9de7-58f2-b129-fc5ec2c51276"
+                    "uuid": "26068c7d-c469-536e-9e0a-88df102e277d"
                 },
                 {
                     "description": "Pad A1 [GND] of J2 on F.Cu",
@@ -2260,9 +2260,9 @@
                     "description": "Pad 8 [GND] of U19 on F.Cu",
                     "pos": {
                         "x": 92.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "443c5111-3500-58f8-9fa1-eeac8bfd6424"
+                    "uuid": "2be858b2-bd4b-5f56-98b4-935b12f578f3"
                 }
             ],
             "severity": "warning",
@@ -2433,20 +2433,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [GND] of U20 on F.Cu",
-                    "pos": {
-                        "x": 96.0,
-                        "y": 139.47
-                    },
-                    "uuid": "c5e683f3-ff73-51b0-bb41-4091d95d315d"
-                },
-                {
                     "description": "Pad 8 [GND] of U20 on F.Cu",
                     "pos": {
                         "x": 96.0,
-                        "y": 138.7
+                        "y": 139.5025
                     },
-                    "uuid": "363bd9d3-e694-5b67-b7b4-2b8f56518ae8"
+                    "uuid": "367b8451-766e-5fa1-92e9-53df870d7528"
+                },
+                {
+                    "description": "Pad 3 [GND] of U20 on F.Cu",
+                    "pos": {
+                        "x": 96.0,
+                        "y": 138.6675
+                    },
+                    "uuid": "2c15810d-a5ed-59a6-9e51-e10b2091e913"
                 }
             ],
             "severity": "warning",
@@ -2456,12 +2456,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [GND] of U20 on F.Cu",
+                    "description": "Pad 8 [GND] of U20 on F.Cu",
                     "pos": {
                         "x": 96.0,
-                        "y": 139.47
+                        "y": 139.5025
                     },
-                    "uuid": "c5e683f3-ff73-51b0-bb41-4091d95d315d"
+                    "uuid": "367b8451-766e-5fa1-92e9-53df870d7528"
                 },
                 {
                     "description": "Pad A12 [GND] of J2 on F.Cu",
@@ -2556,12 +2556,12 @@
                     "uuid": "0f098c9a-a09c-57c3-abbd-0d3dc2b65ece"
                 },
                 {
-                    "description": "Pad 8 [GND] of U20 on F.Cu",
+                    "description": "Pad 3 [GND] of U20 on F.Cu",
                     "pos": {
                         "x": 96.0,
-                        "y": 138.7
+                        "y": 138.6675
                     },
-                    "uuid": "363bd9d3-e694-5b67-b7b4-2b8f56518ae8"
+                    "uuid": "2c15810d-a5ed-59a6-9e51-e10b2091e913"
                 }
             ],
             "severity": "warning",
@@ -3410,9 +3410,9 @@
                     "description": "Pad 8 [GND] of U22 on F.Cu",
                     "pos": {
                         "x": 110.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "b636fa45-62ca-5ce9-ae58-548cfb788669"
+                    "uuid": "670edd40-70bc-57a5-a3d9-b0ed2ae06f00"
                 }
             ],
             "severity": "warning",
@@ -3479,9 +3479,9 @@
                     "description": "Pad 3 [GND] of U22 on F.Cu",
                     "pos": {
                         "x": 110.0,
-                        "y": 139.67
+                        "y": 139.7025
                     },
-                    "uuid": "c946dcaf-c0ad-531f-b4ba-07927c908a45"
+                    "uuid": "aaa6ada9-47da-5ecc-b0d5-cf513ce4c847"
                 }
             ],
             "severity": "warning",
@@ -3540,17 +3540,17 @@
                     "description": "Pad 3 [GND] of U22 on F.Cu",
                     "pos": {
                         "x": 110.0,
-                        "y": 139.67
+                        "y": 139.7025
                     },
-                    "uuid": "c946dcaf-c0ad-531f-b4ba-07927c908a45"
+                    "uuid": "aaa6ada9-47da-5ecc-b0d5-cf513ce4c847"
                 },
                 {
                     "description": "Pad 8 [GND] of U22 on F.Cu",
                     "pos": {
                         "x": 110.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "b636fa45-62ca-5ce9-ae58-548cfb788669"
+                    "uuid": "670edd40-70bc-57a5-a3d9-b0ed2ae06f00"
                 }
             ],
             "severity": "warning",
@@ -3663,9 +3663,9 @@
                     "description": "Pad 8 [GND] of U22 on F.Cu",
                     "pos": {
                         "x": 110.0,
-                        "y": 138.9
+                        "y": 138.8675
                     },
-                    "uuid": "b636fa45-62ca-5ce9-ae58-548cfb788669"
+                    "uuid": "670edd40-70bc-57a5-a3d9-b0ed2ae06f00"
                 }
             ],
             "severity": "warning",
@@ -3997,20 +3997,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [GND] of U23 on F.Cu",
-                    "pos": {
-                        "x": 114.0,
-                        "y": 139.47
-                    },
-                    "uuid": "6145df9d-b809-5251-8a79-62e26bca19ae"
-                },
-                {
                     "description": "Pad 8 [GND] of U23 on F.Cu",
                     "pos": {
                         "x": 114.0,
-                        "y": 138.7
+                        "y": 139.5025
                     },
-                    "uuid": "1dce3557-03b2-5ad8-a3a2-cd761e5e1e0b"
+                    "uuid": "116391a5-3818-5099-97ea-954432908013"
+                },
+                {
+                    "description": "Pad 3 [GND] of U23 on F.Cu",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 138.6675
+                    },
+                    "uuid": "ec138f93-308a-5a19-9e95-158af14bb9f4"
                 }
             ],
             "severity": "warning",
@@ -4074,12 +4074,12 @@
                     "uuid": "7d6339bc-0172-5b09-9ecf-3eb666671619"
                 },
                 {
-                    "description": "Pad 3 [GND] of U23 on F.Cu",
+                    "description": "Pad 8 [GND] of U23 on F.Cu",
                     "pos": {
                         "x": 114.0,
-                        "y": 139.47
+                        "y": 139.5025
                     },
-                    "uuid": "6145df9d-b809-5251-8a79-62e26bca19ae"
+                    "uuid": "116391a5-3818-5099-97ea-954432908013"
                 }
             ],
             "severity": "warning",
@@ -4652,7 +4652,7 @@
                     "description": "Pad 2 [GND] of R712 on F.Cu",
                     "pos": {
                         "x": 119.0,
-                        "y": 97.6525
+                        "y": 97.652
                     },
                     "uuid": "ffe6602a-a15f-5cab-ad88-d7908f2738cc"
                 }
@@ -4848,29 +4848,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [GND] of U16 on F.Cu",
-                    "pos": {
-                        "x": 123.35,
-                        "y": 130.2625
-                    },
-                    "uuid": "36b66601-0bd3-526b-ab7f-19e7be15304e"
-                },
-                {
-                    "description": "Pad 2 [GND] of C902 on F.Cu",
-                    "pos": {
-                        "x": 124.5,
-                        "y": 134.5575
-                    },
-                    "uuid": "b31d86ea-4ae5-5d2a-b39e-5eba48365303"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad 2 [GND] of R900 on F.Cu",
                     "pos": {
                         "x": 123.35,
@@ -5032,6 +5009,29 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Pad 2 [GND] of C902 on F.Cu",
+                    "pos": {
+                        "x": 124.5,
+                        "y": 134.5575
+                    },
+                    "uuid": "b31d86ea-4ae5-5d2a-b39e-5eba48365303"
+                },
+                {
+                    "description": "Pad 2 [GND] of U16 on F.Cu",
+                    "pos": {
+                        "x": 123.35,
+                        "y": 130.2625
+                    },
+                    "uuid": "36b66601-0bd3-526b-ab7f-19e7be15304e"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
                     "description": "Pad 2 [GND] of C418 on F.Cu",
                     "pos": {
                         "x": 125.5,
@@ -5101,43 +5101,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [GND] of C901 on F.Cu",
-                    "pos": {
-                        "x": 126.75,
-                        "y": 129.41
-                    },
-                    "uuid": "b70de548-0f23-5d6d-870d-b61c233697c3"
-                },
-                {
-                    "description": "Pad 2 [GND] of R721 on F.Cu",
-                    "pos": {
-                        "x": 131.0,
-                        "y": 123.8275
-                    },
-                    "uuid": "557bc686-8979-5fb7-9780-5299d01ec16d"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad 8 [GND] of U45 on F.Cu",
                     "pos": {
                         "x": 127.0,
-                        "y": 53.03
+                        "y": 52.9975
                     },
-                    "uuid": "7575086d-8022-5579-b358-6c4cca34563b"
+                    "uuid": "a1f9fcbf-73e5-54dc-b1b0-37be757e58cc"
                 },
                 {
                     "description": "Pad 3 [GND] of U45 on F.Cu",
                     "pos": {
                         "x": 127.0,
-                        "y": 53.8
+                        "y": 53.8325
                     },
-                    "uuid": "0b8affb1-91e9-52da-a463-79c669e9d0ec"
+                    "uuid": "35cdc9ec-3214-523e-b280-f46ff591d6a5"
                 }
             ],
             "severity": "warning",
@@ -5150,9 +5127,9 @@
                     "description": "Pad 8 [GND] of U45 on F.Cu",
                     "pos": {
                         "x": 127.0,
-                        "y": 53.03
+                        "y": 52.9975
                     },
-                    "uuid": "7575086d-8022-5579-b358-6c4cca34563b"
+                    "uuid": "a1f9fcbf-73e5-54dc-b1b0-37be757e58cc"
                 },
                 {
                     "description": "Pad 2 [GND] of R201 on F.Cu",
@@ -5161,6 +5138,29 @@
                         "y": 51.23
                     },
                     "uuid": "be087621-5e13-522f-befd-02157329e71e"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U45 on F.Cu",
+                    "pos": {
+                        "x": 127.0,
+                        "y": 53.8325
+                    },
+                    "uuid": "35cdc9ec-3214-523e-b280-f46ff591d6a5"
+                },
+                {
+                    "description": "Pad 3 [GND] of U18 on F.Cu",
+                    "pos": {
+                        "x": 127.115,
+                        "y": 56.215
+                    },
+                    "uuid": "7d38e75d-e69c-58cf-8f02-b82f6f372f18"
                 }
             ],
             "severity": "warning",
@@ -5219,7 +5219,7 @@
                     "description": "Pad 2 [GND] of C419 on F.Cu",
                     "pos": {
                         "x": 127.0,
-                        "y": 73.4825
+                        "y": 73.483
                     },
                     "uuid": "97370d01-c11d-57c6-b6ea-c839a477b383"
                 },
@@ -5242,7 +5242,7 @@
                     "description": "Pad 2 [GND] of C419 on F.Cu",
                     "pos": {
                         "x": 127.0,
-                        "y": 73.4825
+                        "y": 73.483
                     },
                     "uuid": "97370d01-c11d-57c6-b6ea-c839a477b383"
                 },
@@ -5250,7 +5250,7 @@
                     "description": "Pad 2 [GND] of R408 on F.Cu",
                     "pos": {
                         "x": 125.5,
-                        "y": 74.9525
+                        "y": 74.953
                     },
                     "uuid": "73a63145-7438-52c5-a7bb-f6ebdff0ec42"
                 }
@@ -5400,29 +5400,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "PTH pad SH [GND] of J1",
-                    "pos": {
-                        "x": 129.68,
-                        "y": 57.805
-                    },
-                    "uuid": "1d8a6997-0ad5-5bb1-ada2-62f71db0a862"
-                },
-                {
-                    "description": "Pad 8 [GND] of U18 on F.Cu",
-                    "pos": {
-                        "x": 127.885,
-                        "y": 56.215
-                    },
-                    "uuid": "5d4181f8-0a5a-58ce-a955-231bb24392be"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad 2 [GND] of R724 on F.Cu",
                     "pos": {
                         "x": 130.0,
@@ -5437,75 +5414,6 @@
                         "y": 98.7
                     },
                     "uuid": "d92f8e6b-cc0d-5a13-9ba2-bcb2c019457d"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 8 [GND] of U25 on F.Cu",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 131.765
-                    },
-                    "uuid": "4bbc7810-83e2-533a-801e-48536c08f820"
-                },
-                {
-                    "description": "Pad 8 [GND] of U26 on F.Cu",
-                    "pos": {
-                        "x": 134.0,
-                        "y": 131.765
-                    },
-                    "uuid": "9dc526c3-d7ca-5539-be69-7ef25b9cbb19"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 8 [GND] of U25 on F.Cu",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 131.765
-                    },
-                    "uuid": "4bbc7810-83e2-533a-801e-48536c08f820"
-                },
-                {
-                    "description": "Pad 2 [GND] of C901 on F.Cu",
-                    "pos": {
-                        "x": 126.75,
-                        "y": 129.41
-                    },
-                    "uuid": "b70de548-0f23-5d6d-870d-b61c233697c3"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 3 [GND] of U25 on F.Cu",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 132.535
-                    },
-                    "uuid": "a71caed7-9393-5a82-8e0b-6e60ac963918"
-                },
-                {
-                    "description": "Pad 8 [GND] of U25 on F.Cu",
-                    "pos": {
-                        "x": 130.5,
-                        "y": 131.765
-                    },
-                    "uuid": "4bbc7810-83e2-533a-801e-48536c08f820"
                 }
             ],
             "severity": "warning",
@@ -5564,7 +5472,7 @@
                     "description": "Pad 2 [GND] of R721 on F.Cu",
                     "pos": {
                         "x": 131.0,
-                        "y": 123.8275
+                        "y": 123.828
                     },
                     "uuid": "557bc686-8979-5fb7-9780-5299d01ec16d"
                 },
@@ -5572,7 +5480,7 @@
                     "description": "Pad 2 [GND] of R719 on F.Cu",
                     "pos": {
                         "x": 133.51,
-                        "y": 122.8375
+                        "y": 122.838
                     },
                     "uuid": "926df9a2-aeb2-5724-b52e-7178128cbeed"
                 }
@@ -5630,6 +5538,98 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Pad 8 [GND] of U25 on F.Cu",
+                    "pos": {
+                        "x": 131.75,
+                        "y": 130.7325
+                    },
+                    "uuid": "e7c4e867-c845-58f2-8522-45989fdd70f7"
+                },
+                {
+                    "description": "Pad 8 [GND] of U26 on F.Cu",
+                    "pos": {
+                        "x": 134.8,
+                        "y": 130.765
+                    },
+                    "uuid": "9dc526c3-d7ca-5539-be69-7ef25b9cbb19"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [GND] of U25 on F.Cu",
+                    "pos": {
+                        "x": 131.75,
+                        "y": 130.7325
+                    },
+                    "uuid": "e7c4e867-c845-58f2-8522-45989fdd70f7"
+                },
+                {
+                    "description": "Pad 2 [GND] of C901 on F.Cu",
+                    "pos": {
+                        "x": 126.75,
+                        "y": 129.41
+                    },
+                    "uuid": "b70de548-0f23-5d6d-870d-b61c233697c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 8 [GND] of U25 on F.Cu",
+                    "pos": {
+                        "x": 131.75,
+                        "y": 130.7325
+                    },
+                    "uuid": "e7c4e867-c845-58f2-8522-45989fdd70f7"
+                },
+                {
+                    "description": "Pad 2 [GND] of R721 on F.Cu",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 123.828
+                    },
+                    "uuid": "557bc686-8979-5fb7-9780-5299d01ec16d"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U25 on F.Cu",
+                    "pos": {
+                        "x": 131.75,
+                        "y": 131.5675
+                    },
+                    "uuid": "9c087917-057f-50d2-ad0a-0b97e5578c60"
+                },
+                {
+                    "description": "Pad 8 [GND] of U25 on F.Cu",
+                    "pos": {
+                        "x": 131.75,
+                        "y": 130.7325
+                    },
+                    "uuid": "e7c4e867-c845-58f2-8522-45989fdd70f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
                     "description": "Pad 2 [GND] of R708 on F.Cu",
                     "pos": {
                         "x": 132.5,
@@ -5664,7 +5664,7 @@
                     "description": "Pad 2 [GND] of R726 on F.Cu",
                     "pos": {
                         "x": 132.51,
-                        "y": 97.1625
+                        "y": 97.162
                     },
                     "uuid": "54931ce6-edf3-5e30-82d6-bbc413d753ea"
                 }
@@ -5725,7 +5725,7 @@
                     "description": "Pad 2 [GND] of R718 on F.Cu",
                     "pos": {
                         "x": 133.51,
-                        "y": 121.3375
+                        "y": 121.338
                     },
                     "uuid": "c7b95442-961d-55e3-87ae-f99aed73c274"
                 },
@@ -5733,7 +5733,7 @@
                     "description": "Pad 2 [GND] of R720 on F.Cu",
                     "pos": {
                         "x": 135.0,
-                        "y": 121.3275
+                        "y": 121.328
                     },
                     "uuid": "f74b9f3c-7726-579a-91b6-771bf7d197f4"
                 }
@@ -5748,7 +5748,7 @@
                     "description": "Pad 2 [GND] of R718 on F.Cu",
                     "pos": {
                         "x": 133.51,
-                        "y": 121.3375
+                        "y": 121.338
                     },
                     "uuid": "c7b95442-961d-55e3-87ae-f99aed73c274"
                 },
@@ -5756,7 +5756,7 @@
                     "description": "Pad 2 [GND] of R719 on F.Cu",
                     "pos": {
                         "x": 133.51,
-                        "y": 122.8375
+                        "y": 122.838
                     },
                     "uuid": "926df9a2-aeb2-5724-b52e-7178128cbeed"
                 }
@@ -5771,7 +5771,7 @@
                     "description": "Pad 2 [GND] of R718 on F.Cu",
                     "pos": {
                         "x": 133.51,
-                        "y": 121.3375
+                        "y": 121.338
                     },
                     "uuid": "c7b95442-961d-55e3-87ae-f99aed73c274"
                 },
@@ -5779,7 +5779,7 @@
                     "description": "Pad 2 [GND] of R717 on F.Cu",
                     "pos": {
                         "x": 134.0,
-                        "y": 118.8275
+                        "y": 118.828
                     },
                     "uuid": "6629bd76-a741-598d-a665-00c0a8ba8003"
                 }
@@ -5794,7 +5794,7 @@
                     "description": "Pad 2 [GND] of R717 on F.Cu",
                     "pos": {
                         "x": 134.0,
-                        "y": 118.8275
+                        "y": 118.828
                     },
                     "uuid": "6629bd76-a741-598d-a665-00c0a8ba8003"
                 },
@@ -5814,29 +5814,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 3 [GND] of U26 on F.Cu",
-                    "pos": {
-                        "x": 134.0,
-                        "y": 132.535
-                    },
-                    "uuid": "227d112a-2491-5c84-b57c-97ebd2ddca00"
-                },
-                {
-                    "description": "Pad 8 [GND] of U26 on F.Cu",
-                    "pos": {
-                        "x": 134.0,
-                        "y": 131.765
-                    },
-                    "uuid": "9dc526c3-d7ca-5539-be69-7ef25b9cbb19"
-                }
-            ],
-            "severity": "warning",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad 7 [GND] of J4 on F.Cu",
                     "pos": {
                         "x": 134.0,
@@ -5847,10 +5824,33 @@
                 {
                     "description": "Pad 3 [GND] of U26 on F.Cu",
                     "pos": {
-                        "x": 134.0,
-                        "y": 132.535
+                        "x": 134.8,
+                        "y": 131.535
                     },
                     "uuid": "227d112a-2491-5c84-b57c-97ebd2ddca00"
+                }
+            ],
+            "severity": "warning",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [GND] of U26 on F.Cu",
+                    "pos": {
+                        "x": 134.8,
+                        "y": 131.535
+                    },
+                    "uuid": "227d112a-2491-5c84-b57c-97ebd2ddca00"
+                },
+                {
+                    "description": "Pad 8 [GND] of U26 on F.Cu",
+                    "pos": {
+                        "x": 134.8,
+                        "y": 130.765
+                    },
+                    "uuid": "9dc526c3-d7ca-5539-be69-7ef25b9cbb19"
                 }
             ],
             "severity": "warning",
@@ -6055,9 +6055,9 @@
                     "description": "Pad 3 [GND] of U44 on F.Cu",
                     "pos": {
                         "x": 141.0,
-                        "y": 53.6
+                        "y": 53.6325
                     },
-                    "uuid": "55f3e02a-e384-52e3-ae6c-23d74040eab7"
+                    "uuid": "39b12c68-5802-530c-b8eb-323173675580"
                 }
             ],
             "severity": "warning",
@@ -6078,9 +6078,9 @@
                     "description": "Pad 8 [GND] of U44 on F.Cu",
                     "pos": {
                         "x": 141.0,
-                        "y": 52.83
+                        "y": 52.7975
                     },
-                    "uuid": "12939876-40cf-5d83-a3bd-553bf690c75f"
+                    "uuid": "6f4901eb-33a9-5b78-9328-7047371d9237"
                 }
             ],
             "severity": "warning",
@@ -6093,17 +6093,17 @@
                     "description": "Pad 8 [GND] of U44 on F.Cu",
                     "pos": {
                         "x": 141.0,
-                        "y": 52.83
+                        "y": 52.7975
                     },
-                    "uuid": "12939876-40cf-5d83-a3bd-553bf690c75f"
+                    "uuid": "6f4901eb-33a9-5b78-9328-7047371d9237"
                 },
                 {
                     "description": "Pad 3 [GND] of U44 on F.Cu",
                     "pos": {
                         "x": 141.0,
-                        "y": 53.6
+                        "y": 53.6325
                     },
-                    "uuid": "55f3e02a-e384-52e3-ae6c-23d74040eab7"
+                    "uuid": "39b12c68-5802-530c-b8eb-323173675580"
                 }
             ],
             "severity": "warning",
@@ -6228,20 +6228,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [GND] of C202 on F.Cu",
-                    "pos": {
-                        "x": 143.0,
-                        "y": 60.735
-                    },
-                    "uuid": "99ef04e9-d858-56ec-9b24-1af03da7a96a"
-                },
-                {
                     "description": "Pad 1 [GND] of D201 on F.Cu",
                     "pos": {
                         "x": 142.85,
                         "y": 59.265
                     },
                     "uuid": "26fe56cd-3d24-5654-b01d-a6fb31f930b1"
+                },
+                {
+                    "description": "Pad 2 [GND] of C202 on F.Cu",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 60.735
+                    },
+                    "uuid": "99ef04e9-d858-56ec-9b24-1af03da7a96a"
                 }
             ],
             "severity": "warning",
@@ -7112,10 +7112,10 @@
                 {
                     "description": "Pad 3 [GND] of U27 on F.Cu",
                     "pos": {
-                        "x": 161.615,
+                        "x": 161.5825,
                         "y": 123.5
                     },
-                    "uuid": "298ed5e7-268e-518e-affc-c50ffd16abf3"
+                    "uuid": "f9b9bc41-028e-5266-8963-c60b4fae20cb"
                 }
             ],
             "severity": "warning",
@@ -7242,18 +7242,18 @@
                 {
                     "description": "Pad 8 [GND] of U27 on F.Cu",
                     "pos": {
-                        "x": 162.385,
+                        "x": 162.4175,
                         "y": 123.5
                     },
-                    "uuid": "193d0fef-79d1-56c4-a57c-bc00da99923f"
+                    "uuid": "fd370077-ad99-5767-9d3b-7b032ae8a872"
                 },
                 {
                     "description": "Pad 3 [GND] of U27 on F.Cu",
                     "pos": {
-                        "x": 161.615,
+                        "x": 161.5825,
                         "y": 123.5
                     },
-                    "uuid": "298ed5e7-268e-518e-affc-c50ffd16abf3"
+                    "uuid": "f9b9bc41-028e-5266-8963-c60b4fae20cb"
                 }
             ],
             "severity": "warning",
@@ -7265,10 +7265,10 @@
                 {
                     "description": "Pad 8 [GND] of U27 on F.Cu",
                     "pos": {
-                        "x": 162.385,
+                        "x": 162.4175,
                         "y": 123.5
                     },
-                    "uuid": "193d0fef-79d1-56c4-a57c-bc00da99923f"
+                    "uuid": "fd370077-ad99-5767-9d3b-7b032ae8a872"
                 },
                 {
                     "description": "Pad 7 [GND] of J5 on F.Cu",
@@ -7335,17 +7335,17 @@
                     "description": "Pad 8 [GND] of U40 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 65.865
+                        "y": 65.8325
                     },
-                    "uuid": "336dfb30-78fc-5612-b32f-992417ddabfd"
+                    "uuid": "1b7d873e-c33f-5e27-960a-464386c9ce5a"
                 },
                 {
                     "description": "Pad 3 [GND] of U40 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "baa88ded-8163-5d59-93f2-100b6bd05c07"
+                    "uuid": "1713abd0-9f3f-525b-b19c-8847023139a1"
                 }
             ],
             "severity": "warning",
@@ -7358,17 +7358,17 @@
                     "description": "Pad 3 [GND] of U40 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "baa88ded-8163-5d59-93f2-100b6bd05c07"
+                    "uuid": "1713abd0-9f3f-525b-b19c-8847023139a1"
                 },
                 {
                     "description": "Pad 8 [GND] of U33 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 68.365
+                        "y": 68.3325
                     },
-                    "uuid": "92b3710a-a23f-56d0-83ed-04530cc264bc"
+                    "uuid": "aa67b4ac-63df-517c-a7fc-2248c98faacb"
                 }
             ],
             "severity": "warning",
@@ -7381,17 +7381,17 @@
                     "description": "Pad 8 [GND] of U33 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 68.365
+                        "y": 68.3325
                     },
-                    "uuid": "92b3710a-a23f-56d0-83ed-04530cc264bc"
+                    "uuid": "aa67b4ac-63df-517c-a7fc-2248c98faacb"
                 },
                 {
                     "description": "Pad 3 [GND] of U33 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 69.135
+                        "y": 69.1675
                     },
-                    "uuid": "e0c45f3b-964b-5a79-a63b-2c8d4da9cbfa"
+                    "uuid": "bd4ed9c0-eb26-5074-a552-faaeb7d4671d"
                 }
             ],
             "severity": "warning",
@@ -7458,9 +7458,9 @@
                     "description": "Pad 3 [GND] of U33 on F.Cu",
                     "pos": {
                         "x": 166.5,
-                        "y": 69.135
+                        "y": 69.1675
                     },
-                    "uuid": "e0c45f3b-964b-5a79-a63b-2c8d4da9cbfa"
+                    "uuid": "bd4ed9c0-eb26-5074-a552-faaeb7d4671d"
                 }
             ],
             "severity": "warning",
@@ -7754,12 +7754,12 @@
                     "uuid": "0269b0d6-8c61-5d4f-baa0-5429016e18f0"
                 },
                 {
-                    "description": "Track [3V3] on F.Cu, length 0.6736 mm",
+                    "description": "Track [3V3] on F.Cu, length 0.6223 mm",
                     "pos": {
                         "x": 74.99,
                         "y": 103.84
                     },
-                    "uuid": "a679a915-54d3-52c1-adfa-ff74cd53c9c0"
+                    "uuid": "36bc9b1a-b70f-5750-8ce6-9af125db20cd"
                 }
             ],
             "severity": "warning",
@@ -7769,12 +7769,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [3V3] on In2.Cu, length 7.8500 mm",
+                    "description": "Track [3V3] on In2.Cu, length 7.9200 mm",
                     "pos": {
                         "x": 74.55,
-                        "y": 104.35
+                        "y": 104.28
                     },
-                    "uuid": "0e82c8bf-5c70-54e5-936d-b6b32a9b263f"
+                    "uuid": "511783c5-dc4c-5d41-b341-47054a8aac48"
                 },
                 {
                     "description": "Pad 1 [3V3] of R1003 on F.Cu",
@@ -7792,12 +7792,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [3V3] on In2.Cu, length 7.8500 mm",
+                    "description": "Track [3V3] on In2.Cu, length 7.9200 mm",
                     "pos": {
                         "x": 74.55,
-                        "y": 104.35
+                        "y": 104.28
                     },
-                    "uuid": "0e82c8bf-5c70-54e5-936d-b6b32a9b263f"
+                    "uuid": "511783c5-dc4c-5d41-b341-47054a8aac48"
                 },
                 {
                     "description": "Pad 1 [3V3] of R1009 on F.Cu",
@@ -7861,12 +7861,12 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [3V3] on F.Cu, length 0.6453 mm",
+                    "description": "Track [3V3] on F.Cu, length 0.5500 mm",
                     "pos": {
                         "x": 79.8375,
                         "y": 86.55
                     },
-                    "uuid": "5e511fc7-2a4d-5e20-816d-7490ab5e00b2"
+                    "uuid": "477b7cab-1df5-5c41-bd8a-1d28c135a243"
                 },
                 {
                     "description": "Pad 1 [3V3] of R321 on F.Cu",
@@ -8945,7 +8945,7 @@
                     "description": "Pad 1 [3V3] of R409 on F.Cu",
                     "pos": {
                         "x": 124.0,
-                        "y": 74.4725
+                        "y": 74.473
                     },
                     "uuid": "4aa82a48-151f-5389-bc28-8f7c0edae955"
                 },
@@ -9022,7 +9022,7 @@
                     "description": "Pad 1 [3V3] of R409 on F.Cu",
                     "pos": {
                         "x": 124.0,
-                        "y": 74.4725
+                        "y": 74.473
                     },
                     "uuid": "4aa82a48-151f-5389-bc28-8f7c0edae955"
                 }
@@ -9091,7 +9091,7 @@
                     "description": "Pad 1 [3V3] of R409 on F.Cu",
                     "pos": {
                         "x": 124.0,
-                        "y": 74.4725
+                        "y": 74.473
                     },
                     "uuid": "4aa82a48-151f-5389-bc28-8f7c0edae955"
                 }
@@ -9888,7 +9888,7 @@
                     "description": "Pad 1 [/upstream_port/U13_DP0_P] of C409 on F.Cu",
                     "pos": {
                         "x": 135.52,
-                        "y": 76.4625
+                        "y": 76.463
                     },
                     "uuid": "154bb8b9-ffb2-5eb0-b192-08e6e90645bc"
                 },
@@ -9911,7 +9911,7 @@
                     "description": "Pad 2 [/DP_LANE0_P] of C409 on F.Cu",
                     "pos": {
                         "x": 136.48,
-                        "y": 76.4625
+                        "y": 76.463
                     },
                     "uuid": "064b4198-de74-514f-a31b-f8a6504b6d34"
                 },
@@ -10946,7 +10946,7 @@
                     "description": "Pad 1 [/TMDS_D1_P] of U40 on F.Cu",
                     "pos": {
                         "x": 165.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
                     "uuid": "5d2cb476-f893-5776-9eb3-33159fe4f869"
                 },
@@ -10977,7 +10977,7 @@
                     "description": "Pad 1 [/TMDS_D1_P] of U40 on F.Cu",
                     "pos": {
                         "x": 165.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
                     "uuid": "5d2cb476-f893-5776-9eb3-33159fe4f869"
                 }
@@ -10992,7 +10992,7 @@
                     "description": "Pad 2 [/TMDS_D1_N] of U40 on F.Cu",
                     "pos": {
                         "x": 166.0,
-                        "y": 66.635
+                        "y": 66.6675
                     },
                     "uuid": "4780b78e-52fd-536f-a58e-c49abf8b3fbf"
                 },
@@ -11023,7 +11023,7 @@
                     "description": "Pad 2 [/TMDS_D1_N] of U40 on F.Cu",
                     "pos": {
                         "x": 166.0,
-                        "y": 66.635
+                        "y": 66.6675
                     },
                     "uuid": "4780b78e-52fd-536f-a58e-c49abf8b3fbf"
                 }
@@ -11038,9 +11038,9 @@
                     "description": "Pad 4 [/TMDS_D2_P] of U40 on F.Cu",
                     "pos": {
                         "x": 167.0,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "e10995ca-57f6-5fe3-bf61-d9572e5ee00a"
+                    "uuid": "2f6bc8ee-46a4-57f7-979a-5cdbd0854cc1"
                 },
                 {
                     "description": "Pad 11 [/TMDS_D2_P] of U9 on F.Cu",
@@ -11069,9 +11069,9 @@
                     "description": "Pad 4 [/TMDS_D2_P] of U40 on F.Cu",
                     "pos": {
                         "x": 167.0,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "e10995ca-57f6-5fe3-bf61-d9572e5ee00a"
+                    "uuid": "2f6bc8ee-46a4-57f7-979a-5cdbd0854cc1"
                 }
             ],
             "severity": "warning",
@@ -11084,9 +11084,9 @@
                     "description": "Pad 5 [/TMDS_D2_N] of U40 on F.Cu",
                     "pos": {
                         "x": 167.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "2c7433a4-e1af-5597-9e83-b38961c02a0c"
+                    "uuid": "61bbd33b-752d-589a-bff0-b02ce58e671a"
                 },
                 {
                     "description": "Pad 10 [/TMDS_D2_N] of U9 on F.Cu",
@@ -11115,9 +11115,9 @@
                     "description": "Pad 5 [/TMDS_D2_N] of U40 on F.Cu",
                     "pos": {
                         "x": 167.5,
-                        "y": 66.635
+                        "y": 66.6675
                     },
-                    "uuid": "2c7433a4-e1af-5597-9e83-b38961c02a0c"
+                    "uuid": "61bbd33b-752d-589a-bff0-b02ce58e671a"
                 }
             ],
             "severity": "warning",
@@ -11153,7 +11153,7 @@
                     "description": "Pad 1 [/usb_hub/U7_RBIAS] of R712 on F.Cu",
                     "pos": {
                         "x": 119.0,
-                        "y": 98.6725
+                        "y": 98.672
                     },
                     "uuid": "b81d865c-b348-521e-b326-307f6afc96d4"
                 },
@@ -11219,20 +11219,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
+                    "description": "Pad 1 [/USB2_A1_P] of U26 on F.Cu",
+                    "pos": {
+                        "x": 133.8,
+                        "y": 131.535
+                    },
+                    "uuid": "325ddf6d-a802-5ed3-8e6a-e11855a88ee9"
+                },
+                {
                     "description": "Pad 34 [/USB2_A1_P] of U7 on F.Cu",
                     "pos": {
                         "x": 124.4,
                         "y": 115.8375
                     },
                     "uuid": "441bca28-f15d-5c78-bc5b-4123dc581029"
-                },
-                {
-                    "description": "Pad 1 [/USB2_A1_P] of U26 on F.Cu",
-                    "pos": {
-                        "x": 133.0,
-                        "y": 132.535
-                    },
-                    "uuid": "325ddf6d-a802-5ed3-8e6a-e11855a88ee9"
                 }
             ],
             "severity": "warning",
@@ -11242,20 +11242,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 1 [/USB2_A1_P] of U26 on F.Cu",
-                    "pos": {
-                        "x": 133.0,
-                        "y": 132.535
-                    },
-                    "uuid": "325ddf6d-a802-5ed3-8e6a-e11855a88ee9"
-                },
-                {
                     "description": "Pad 3 [/USB2_A1_P] of J4 on F.Cu",
                     "pos": {
                         "x": 135.0,
                         "y": 134.65
                     },
                     "uuid": "72b7d82b-1e5b-5d04-9b13-5518bc73ad7f"
+                },
+                {
+                    "description": "Pad 1 [/USB2_A1_P] of U26 on F.Cu",
+                    "pos": {
+                        "x": 133.8,
+                        "y": 131.535
+                    },
+                    "uuid": "325ddf6d-a802-5ed3-8e6a-e11855a88ee9"
                 }
             ],
             "severity": "warning",
@@ -11275,8 +11275,8 @@
                 {
                     "description": "Pad 2 [/USB2_A1_N] of U26 on F.Cu",
                     "pos": {
-                        "x": 133.5,
-                        "y": 132.535
+                        "x": 134.3,
+                        "y": 131.535
                     },
                     "uuid": "0ffd5dd4-6134-59e2-9fb0-f8749bafbc24"
                 }
@@ -11290,8 +11290,8 @@
                 {
                     "description": "Pad 2 [/USB2_A1_N] of U26 on F.Cu",
                     "pos": {
-                        "x": 133.5,
-                        "y": 132.535
+                        "x": 134.3,
+                        "y": 131.535
                     },
                     "uuid": "0ffd5dd4-6134-59e2-9fb0-f8749bafbc24"
                 },
@@ -11521,7 +11521,7 @@
                     "description": "Pad 2 [/upstream_port/U13_TX1_N] of C402 on F.Cu",
                     "pos": {
                         "x": 133.48,
-                        "y": 67.5375
+                        "y": 67.537
                     },
                     "uuid": "b200e5f7-03fd-5ff3-ae7f-571c8c4fff65"
                 },

@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-05T18:07:12",
+    "date": "2026-11-05T23:35:19",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -6159,21 +6159,6 @@
                     "type": "footprint_link_issues"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U44 [TPD4E02B04]",
-                            "pos": {
-                                "x": 121.92,
-                                "y": 40.64
-                            },
-                            "uuid": "091be36b-d363-5953-8de0-e9d4ae6e9cc8"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
                     "description": "The current configuration does not include the symbol library 'power'",
                     "items": [
                         {
@@ -6273,21 +6258,6 @@
                                 "y": 132.08
                             },
                             "uuid": "b3ea9911-314a-5730-b62d-d4b4288dee6c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U45 [TPD4E02B04]",
-                            "pos": {
-                                "x": 167.64,
-                                "y": 40.64
-                            },
-                            "uuid": "107c23b0-e266-58c1-8938-7d052e1ca7f7"
                         }
                     ],
                     "severity": "warning",
@@ -8226,21 +8196,6 @@
                     "type": "footprint_link_issues"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U33 [TPD4E02B04]",
-                            "pos": {
-                                "x": 134.62,
-                                "y": 40.64
-                            },
-                            "uuid": "407d04d5-89b3-5591-b9b7-813390152301"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
                     "description": "The current configuration does not include the symbol library 'power'",
                     "items": [
                         {
@@ -8284,21 +8239,6 @@
                     ],
                     "severity": "warning",
                     "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U40 [TPD4E02B04]",
-                            "pos": {
-                                "x": 180.34,
-                                "y": 40.64
-                            },
-                            "uuid": "b591661d-c2fd-59c0-9d61-4dc6192efcae"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
                 },
                 {
                     "description": "The current configuration does not include the symbol library 'power'",
@@ -10758,21 +10698,6 @@
                     "type": "lib_symbol_issues"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U19 [TPD4E02B04]",
-                            "pos": {
-                                "x": 114.3,
-                                "y": 35.56
-                            },
-                            "uuid": "39673a09-5216-54b5-93fe-630cca255010"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
                     "description": "The current configuration does not include the symbol library 'power'",
                     "items": [
                         {
@@ -10786,21 +10711,6 @@
                     ],
                     "severity": "warning",
                     "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U20 [TPD4E02B04]",
-                            "pos": {
-                                "x": 114.3,
-                                "y": 68.58
-                            },
-                            "uuid": "18cf4d9e-645e-52fa-b4cb-34240c087c8c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
                 },
                 {
                     "description": "The current configuration does not include the symbol library 'power'",
@@ -10848,21 +10758,6 @@
                     "type": "lib_symbol_issues"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U22 [TPD4E02B04]",
-                            "pos": {
-                                "x": 114.3,
-                                "y": 168.91
-                            },
-                            "uuid": "69b37c85-8fb7-5c77-8a1a-c327fe43187d"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
                     "description": "The current configuration does not include the symbol library 'power'",
                     "items": [
                         {
@@ -10876,21 +10771,6 @@
                     ],
                     "severity": "warning",
                     "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U23 [TPD4E02B04]",
-                            "pos": {
-                                "x": 114.3,
-                                "y": 201.93
-                            },
-                            "uuid": "1a0fc890-62e3-526f-8cf7-75c36f470c07"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
                 },
                 {
                     "description": "The current configuration does not include the symbol library 'power'",
@@ -12639,21 +12519,6 @@
                     "type": "lib_symbol_issues"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U25 [TPD4E02B04]",
-                            "pos": {
-                                "x": 106.68,
-                                "y": 35.56
-                            },
-                            "uuid": "4defc579-d012-579f-901e-ea13b5186176"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
                     "description": "The current configuration does not include the symbol library 'power'",
                     "items": [
                         {
@@ -12667,21 +12532,6 @@
                     ],
                     "severity": "warning",
                     "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "The current configuration does not include the footprint library 'Package_SON'",
-                    "items": [
-                        {
-                            "description": "Symbol U27 [TPD4E02B04]",
-                            "pos": {
-                                "x": 106.68,
-                                "y": 101.6
-                            },
-                            "uuid": "89382e77-3e3c-5354-9cef-03e185cc38c1"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
                 },
                 {
                     "description": "The current configuration does not include the symbol library 'power'",
