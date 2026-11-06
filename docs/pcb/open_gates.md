@@ -18,7 +18,7 @@ Nothing here is closed by DRC. No release for fabrication.
 | Skew of `USB3_A1_RX` | 0.00 mm in CAD land to land; electrical residual unknown | Signal-integrity review |
 | Lane reversals, see `pair_order_audit.txt` | 15 reversal, 4 ESD order; no swaps made | Lane by lane, device evidence |
 | TPD4E05U06 land pattern: U17, U18, U21, U24, U26, U28, U41, U55 | Old footprint, row 0.77 mm against TI 0.835 mm. TI shows two drawings, DQA0010A and DQA0010B | Confirm which applies, then change |
-| Finished impedance | Calculator figures only | Fab confirmation; verification method if the link needs it |
+| Fab process and controlled-impedance confirmation | Open; owner-provided estimates only | Fab confirmation; verification method if the link needs it |
 | Molex 105450 footprint | Drawing not obtained | Maker's drawing |
 | Other AC-cap pairs: C401 to C414, C1020/21 | Split, not reviewed | Placement review |
 | USB 2.0 route under RX at J4 | Not drawn | Routed example |

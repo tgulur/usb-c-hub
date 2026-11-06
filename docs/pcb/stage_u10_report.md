@@ -1,6 +1,6 @@
-# Stage U10 review candidate, revision 2 (2026-11-05)
+# Stage U10 report
 
-Status: **not promoted.** Isolated in `build/review/` and git branch `review/stage-u10-cleanup`. Canonical board and schematic unchanged. Not high-speed, power or fabrication sign-off.
+Status, 2026-11-06: this content is **promoted**. It is on `layout/stage-u10`, which holds the canonical board. Review candidates live on separate branches and are named in their own reports. No fabrication release.
 
 ## Checks on this revision
 | Check | Result |
@@ -17,7 +17,7 @@ Status: **not promoted.** Isolated in `build/review/` and git branch `review/sta
 The 12 ignored DRC checks stay ignored and open, with the same counts as before.
 
 ## Before and after
-`canonical` is the current board. It only routed J4 to U25, so its pair figures are not comparable with the full path. `previous` is the first candidate. `revised` is this one.
+`canonical` was the board before this content was promoted. It only routed J4 to U25, so its pair figures are not comparable with the full path. `previous` is the first candidate. `revised` is what was promoted.
 
 | Measure | canonical | previous | revised |
 |---|---|---|---|
@@ -106,10 +106,8 @@ Previously untraced lanes are now followed: USB3_A1_TX and J1_TX2 OK; USB3_A2_TX
 - J4, J5: Hroparts U-A-39SS-W-1. Drawing's order 9, 1, 8, 2, 7, 3, 6, 4, 5 at 1.00 mm pitch and 1.60 x 0.70 mm lands matches the footprint, with the PCB edge on the same side. Pin functions are per the USB-A standard; the drawing does not name them.
 - J1, J2, J3, J8: Molex 105450-0101. The drawing could not be downloaded. Still open.
 
-## Fab and calculator
-**Calculator not run: the browser is still closed to this thread.** No width was invented. The 0.1524 / 0.1651 mm geometry stays provisional and must not be copied to other lanes. Selected code and exact inputs are in `fab_questions.md`.
-
-Lateral clearance of the routed pair, `pair_lateral.py`: no pour on F.Cu within 4 mm. Nearest same-layer ground is pad U25.3 at 0.224 mm, at the U25 lands. Nearest other net is pad U7.38 at 0.224 mm, at the U7 lands. So the constant-gap run matches a non-coplanar case today, but the pad regions do not, and a later top-layer GND pour would change this. Any such pour must keep lateral clearance or be calculated as coplanar.
+## Impedance
+See `fab_questions.md`: owner-provided estimates accepted for staged layout, no archived calculator result. Existing widths kept. The 1.0 mm outer GND-pour rule is in `usb-c-hub.kicad_dru`; a test pour over the pair filled back to 1.0 mm.
 
 ## Still open
 See `open_gates.md`: C325 DC-bias, J7 plug access, 5 A, startup, FRS, via-in-pad manufacture, power necks, thermal, ignored checks, library warnings.
