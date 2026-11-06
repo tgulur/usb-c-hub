@@ -6,3 +6,5 @@ build/backup/
 build/renders/
 *.kicad_prl
 *.lck
+__pycache__/
+build/review/

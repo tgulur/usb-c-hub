@@ -64,7 +64,7 @@ def analyse(path):
                 if j>i and N[j][1]["l"]==s["l"] and d_ss(s,N[j][1])<=(s["w"]+N[j][1]["w"])/2: U(i,j)
             for j in idx["p"]:
                 P=N[j][1]
-                if on(P,s["l"]) and min(d_pr(s["a"],P["c"],P["hx"],P["hy"]),d_pr(s["b"],P["c"],P["hx"],P["hy"]))<=s["w"]/2: U(i,j)
+                if on(P,s["l"]) and (min(d_pr(s["a"],P["c"],P["hx"],P["hy"]),d_pr(s["b"],P["c"],P["hx"],P["hy"]))<=s["w"]/2 or d_ps(P["c"],s["a"],s["b"])<=s["w"]/2): U(i,j)
             for j in idx["v"]:
                 if min(d_ps(N[j][1]["p"],s["a"],s["b"]),9e9)<=N[j][1]["r"]+s["w"]/2: U(i,j)
             for j in idx["z"]:
