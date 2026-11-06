@@ -1,0 +1,6 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "usb-c-hub")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub.pretty")(options "")(descr "Project footprints from datasheet land patterns"))
+  (lib (name "usb-c-hub-power")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-power.pretty")(options "")(descr "Sheet 3 footprints from datasheet land patterns"))
+  (lib (name "usb-c-hub-out")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-out.pretty")(options "")(descr "Sheets 8-10 footprints"))
+)

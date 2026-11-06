@@ -1,0 +1,8 @@
+.DS_Store
+.history/
+.backplane/
+usb-c-hub-backups/
+build/backup/
+build/renders/
+*.kicad_prl
+*.lck

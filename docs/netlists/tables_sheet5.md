@@ -1,0 +1,76 @@
+# Sheet 5: video_bridge connection tables
+
+## Nets
+
+| Net | Connections |
+|---|---|
+| 1V2_VIDEO | U9.3 U9.9 U9.15 U9.21 U9.12 U9.34 C501.1 C502.1 C503.1 C504.1 C505.1 C506.1 C507.1 |
+| 3V3 | U9.6 U9.18 U9.33 U9.41 C508.1 C509.1 C510.1 C511.1 C512.1 R501.1 R502.1 R503.1 R507.1 J10.1 |
+| DP_AUX_N | U9.28 |
+| DP_AUX_P | U9.29 |
+| DP_HPD | U9.36 R506.1 |
+| DP_LANE0_N | U9.14 |
+| DP_LANE0_P | U9.13 |
+| DP_LANE1_N | U9.17 |
+| DP_LANE1_P | U9.16 |
+| HDMI_CEC | U9.24 |
+| HDMI_DDC_SCL | U9.46 |
+| HDMI_DDC_SDA | U9.45 |
+| HDMI_HPD | U9.44 |
+| I2C_SYS_SCL | U9.40 R502.2 J10.3 |
+| I2C_SYS_SDA | U9.39 R503.2 J10.4 |
+| TMDS_CLK_N | U9.1 |
+| TMDS_CLK_P | U9.2 |
+| TMDS_D0_N | U9.4 |
+| TMDS_D0_P | U9.5 |
+| TMDS_D1_N | U9.7 |
+| TMDS_D1_P | U9.8 |
+| TMDS_D2_N | U9.10 |
+| TMDS_D2_P | U9.11 |
+| U13_AUX_N | R510.2 |
+| U13_AUX_P | R509.2 |
+| U9_ADDR | U9.42 R504.1 |
+| U9_BB_DM | U9.48 J10.6 |
+| U9_BB_DP | U9.47 J10.5 |
+| U9_DCAUXN | U9.27 R510.1 |
+| U9_DCAUXP | U9.30 R509.1 |
+| U9_INT | U9.38 J10.7 |
+| U9_MODE | U9.43 R507.2 R508.1 |
+| U9_REXT | U9.26 R505.1 |
+| U9_RST | U9.37 R501.2 C515.1 |
+| U9_XTALI | U9.31 Y3.1 C513.1 |
+| U9_XTALO | U9.32 Y3.3 C514.1 |
+| GND | U9.49 Y3.2 Y3.4 C501.2 C502.2 C503.2 C504.2 C505.2 C506.2 C507.2 C508.2 C509.2 C510.2 C511.2 C512.2 C513.2 C514.2 C515.2 R504.2 R505.2 R506.2 R508.2 J10.2 |
+
+## Parts
+
+| Ref | Part | MPN | Fab part | Footprint | Fit |
+|---|---|---|---|---|---|
+| U9 | DP 1.4 to HDMI 2.0 bridge, owner supplied | LT8711UXC_U3Q10CEM | Owner-supplied | Package_DFN_QFN:QFN-48-1EP_6x6mm_P0.4mm_EP4.6x4.6mm | Yes |
+| Y3 | 27 MHz crystal 20 pF, +/-20 ppm | X322527MSB4SI | C9008 | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm | Yes |
+| C501 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C502 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C503 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C504 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C505 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C506 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C507 | 10 uF 25V X5R 0603 | CL10A106MA8NRNC | C96446 | Capacitor_SMD:C_0603_1608Metric | Yes |
+| C508 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C509 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C510 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C511 | 100 nF 16V X7R 0402 | CL05B104KO5NNNC | C1525 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C512 | 10 uF 25V X5R 0603 | CL10A106MA8NRNC | C96446 | Capacitor_SMD:C_0603_1608Metric | Yes |
+| C513 | 33 pF 50V C0G 0402 | 0402CG330J500NT | C1562 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| C514 | 33 pF 50V C0G 0402 | 0402CG330J500NT | C1562 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| R501 | 100 kOhm 1% 0402 | 0402WGF1003TCE | C25741 | Resistor_SMD:R_0402_1005Metric | Yes |
+| C515 | 1 uF 25V X5R 0402 | CL05A105KA5NQNC | C52923 | Capacitor_SMD:C_0402_1005Metric | Yes |
+| R502 | 4.7 kOhm 1% 0402 | 0402WGF4701TCE | C25900 | Resistor_SMD:R_0402_1005Metric | DNP |
+| R503 | 4.7 kOhm 1% 0402 | 0402WGF4701TCE | C25900 | Resistor_SMD:R_0402_1005Metric | DNP |
+| R504 | 10 kOhm 1% 0402 | 0402WGF1002TCE | C25744 | Resistor_SMD:R_0402_1005Metric | Yes |
+| R505 | 12 kOhm 1% 0402 | 0402WGF1202TCE | C25752 | Resistor_SMD:R_0402_1005Metric | Yes |
+| R506 | 100 kOhm 1% 0402 | 0402WGF1003TCE | C25741 | Resistor_SMD:R_0402_1005Metric | Yes |
+| R507 | 10 kOhm 1% 0402 | 0402WGF1002TCE | C25744 | Resistor_SMD:R_0402_1005Metric | DNP |
+| R508 | 10 kOhm 1% 0402 | 0402WGF1002TCE | C25744 | Resistor_SMD:R_0402_1005Metric | DNP |
+| R509 | 0 Ohm 0402 | 0402WGF0000TCE | C17168 | Resistor_SMD:R_0402_1005Metric | DNP |
+| R510 | 0 Ohm 0402 | 0402WGF0000TCE | C17168 | Resistor_SMD:R_0402_1005Metric | DNP |
+| J10 | Bridge firmware and debug pads | pads | none | Connector_PinHeader_1.27mm:PinHeader_1x07_P1.27mm_Vertical | Yes |

@@ -1,0 +1,32 @@
+Group,Refs,Qty,Part,MPN,Manufacturer,Fab part,Package,Fab stock,Unit USD,Status,Notes
+Video,U1,1,DP alt mode to HDMI bridge with USB3 switch and CC/PD,LT8711UXE1_U1Q02CED,Lontium,C5310995,QFN-88 10x10,0,4.2559,BLOCKED,Not in the fab's stock; minimum order 3; only a product brief is public; pinout and firmware must come from the vendor
+Hub,U2,1,USB 3.1 Gen1 4-port hub (upstream hub),GL3523-OTY30,Genesys Logic,C390630,QFN-76 9x9,11816,2.2469,OK,Ports go to Ethernet + USB-C x2 + U3
+Hub,U3,1,USB 3.1 Gen1 2-port hub (cascaded),GL3523-ONY30,Genesys Logic,C394874,QFN-48 6x6,484,2.5699,OK,Ports go to USB-A x2
+Ethernet,U4,1,USB 3.0 to Gigabit Ethernet controller,RTL8153B-VB-CG,Realtek,C2802072,QFN-40 5x5,3246,3.5523,OK,MAC address source to confirm with the vendor
+USB-C out,U5 U6,2,USB-C SS mux with CC logic (DFP),HD3SS3220IRNHR,Texas Instruments,C701817,WQFN-30 2.5x4.5,411,1.7139,OK,GPIO mode; one per USB-C output
+Power,U7 U8,2,5V to 3.3V and 5V to 1.2V buck 3A 1MHz,TMI3113,TMI,C840538,SOT-23-6,6440,0.0898,OK,Supplies U1 and the HD3SS3220s; U2-U4 have their own regulators
+HDMI,U9,1,HDMI companion: ESD + level shift + 5V switch,TPD12S016PWR,Texas Instruments,C201665,TSSOP-24,3268,1.1333,OK,Rated 3.4 Gbps: fine for 4K30; must change for 4K60
+Power,U10,1,Input power switch 3A with soft start,SY6288E1AAC,Silergy,C207622,SOT-23-5,4001,0.176,CHECK,Enable polarity listed active-high in the fab's data; confirm in its datasheet
+Power,U11-U14,4,Port power switch 2A with fault flag,SY6288DAAC,Silergy,C83700,SOT-23-5,865,0.2556,OK,Active-low enable; one per USB-C/USB-A output
+Protection,U15-U27,13,4-channel low-cap ESD array,TPD4E05U06DQAR,Texas Instruments,C138714,USON-10 1x2.5,129487,0.0837,OK,3 upstream; 3 per USB-C out; 2 per USB-A
+Protection,D1,1,5V TVS on input VBUS,SMAJ5.0A,Liown,C2925443,SMA,102299,0.0391,OK,Preferred part
+Connector,J1 J2 J3,3,USB-C 24-pin receptacle,1054500101,Molex,C134092,SMD right angle,159157,0.8447,OK,J1 input; J2 J3 outputs
+Connector,J4 J5,2,USB-A 3.0 receptacle,U-A-39SS-W-1,Korean Hroparts,C2689987,SMD right angle,14955,0.2524,OK,
+Connector,J6,1,HDMI type A receptacle,10029449-111RLF,Amphenol ICC,C427307,SMD right angle,10149,0.6216,OK,
+Connector,J7,1,RJ45 gigabit magjack with LEDs,HR911130A,Hanrun,C54408,Through hole,21401,2.5503,OK,1000BASE-T magnetics confirmed in its datasheet; 13.5 mm tall sets the enclosure height
+Clock,Y1 Y2 Y3,3,25 MHz crystal 20 pF,X322525MSB4SI,YXC,C13740,3225-4P,252818,0.0963,OK,U2 U3 U4; check load cap against the Genesys design guide
+Clock,Y4,1,27 MHz crystal 20 pF,X322527MSB4SI,YXC,C9008,3225-4P,103893,0.1096,CHECK,U1; LT8711 briefs specify 27 MHz; load cap to confirm
+Power,L1 L2,2,2.2 uH inductor 3A 58 mOhm,ZBJTC322512-2R2MT,DMBJ,C49340442,1210,2190,0.1122,CHECK,Buck inductors; value from the TMI3113 datasheet at capture
+Power,L3 L4,2,4.7 uH inductor 2.2A 157 mOhm,AAPS322512M4R7F,Coilank,C47327443,1210,3866,0.1732,PLACEHOLDER,GL3523 1.2V switcher; value not in the datasheet - needs the Genesys design guide
+Power,L5,1,2.2 uH inductor 3A 58 mOhm,ZBJTC322512-2R2MT,DMBJ,C49340442,1210,2190,0.1122,PLACEHOLDER,RTL8153B REGOUT switcher; value needs the Realtek reference schematic
+Power,FB1-FB3,3,Ferrite bead 120R@100MHz 5A,HCB2012KF-121T50,Tai-Tech,C304323,0805,582830,0.0196,OK,Input VBUS and analog rail filtering
+Passive,C (decoupling),60,100 nF 16V X7R,CL05B104KO5NNNC,Samsung,C1525,0402,34159315,0.0031,ESTIMATE,Basic part; quantity estimated
+Passive,C (AC coupling),24,220 nF 16V X7R,CL05B224KO5NNNC,Samsung,C16772,0402,1200888,0.0049,ESTIMATE,Basic part; on each SuperSpeed TX and DP lane
+Passive,C (decoupling),12,1 uF 25V X5R,CL05A105KA5NQNC,Samsung,C52923,0402,10339567,0.0063,ESTIMATE,Basic part
+Passive,C (bulk),16,10 uF 10V X5R,CL10A106KP8NNNC,Samsung,C19702,0603,11186553,0.0204,ESTIMATE,Basic part; 10 uF max before U10 on input VBUS
+Passive,C (bulk),6,22 uF 25V X5R,CL21A226MAQNNNE,Samsung,C45783,0805,3547220,0.1839,ESTIMATE,Basic part; port VBUS and buck outputs
+Passive,C (crystal),8,27 pF 50V C0G,0402CG270J500NT,FH,C1557,0402,297096,0.0026,CHECK,Preferred part; 27 pF is Realtek's recommendation; the others to confirm
+Passive,R (RTERM),2,20 kOhm 1%,0402WGF2002TCE,Uni-Royal,C25765,0402,2686845,0.0011,OK,Basic part; required by the GL3523 datasheet
+Passive,R (pull-ups),16,10 kOhm 1%,0402WGF1002TCE,Uni-Royal,C25744,0402,15834341,0.0028,ESTIMATE,Basic part
+Passive,R (REXT),1,12 kOhm 1%,0402WGF1202TCE,Uni-Royal,C25752,0402,718429,0.0018,CHECK,Value from the LT8711UXC datasheet; confirm for UXE1
+Passive,R (other),20,RSET; HD3SS3220 200k and 910k; LED; dividers; HDMI DDC,TBD at capture,,,0402,,0.003,TBD,Values come from the Realtek reference and TI datasheet

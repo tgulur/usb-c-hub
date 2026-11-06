@@ -1,0 +1,9 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "usb-c-hub")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub.kicad_sym")(options "")(descr "Project parts: PD controller, ideal diode controller, FET, TVS, flash, rails"))
+  (lib (name "usb-c-hub-power")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-power.kicad_sym")(options "")(descr "Sheet 3 parts: buck-boost, bucks, core rails"))
+  (lib (name "usb-c-hub-ports")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-ports.kicad_sym")(options "")(descr "Sheet 4 parts: TUSB1064 and ESD arrays"))
+  (lib (name "usb-c-hub-video")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-video.kicad_sym")(options "")(descr "Sheet 5 parts: LT8711UXC and 4-pad crystal"))
+  (lib (name "usb-c-hub-hub")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-hub.kicad_sym")(options "")(descr "Sheet 7 part: USB7206C"))
+  (lib (name "usb-c-hub-out")(type "KiCad")(uri "${KIPRJMOD}/lib/usb-c-hub-out.kicad_sym")(options "")(descr "Sheets 8-10 parts"))
+)

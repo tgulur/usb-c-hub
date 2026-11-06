@@ -1,0 +1,17 @@
+{
+  "kind": "pcb",
+  "name": "USB-C hub main board",
+  "source": "usb-c-hub.kicad_pcb",
+  "qty": 5,
+  "options": {
+    "layers": 6,
+    "thickness_mm": 1.6,
+    "finish": "enig",
+    "copper_oz": 1
+  },
+  "features": {
+    "width_mm": 130.0,
+    "height_mm": 100.0,
+    "min_drill_mm": 0.3
+  }
+}
