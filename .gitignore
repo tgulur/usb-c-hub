@@ -8,3 +8,4 @@ build/renders/
 *.lck
 __pycache__/
 build/review/
+build/
